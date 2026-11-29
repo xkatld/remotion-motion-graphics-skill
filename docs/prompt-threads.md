@@ -1,99 +1,99 @@
-# Prompt Threads — How These Clips Actually Got Made
+# 提示词对话范例：这些成片是如何打磨出来的
 
-Condensed from real production sessions (wording lightly edited for brevity; the renders are the real ones). None of these clips came out perfect on the first try — and that's the point. The workflow is: **describe the beat → get a render → give blunt visual feedback → get a revision → approve.**
+以下内容整理自真实制作过程（为便于阅读做了精简，成片均为实际产出）。没有哪条视频是一次完美生成的，这正是工作流的意义所在：**描述节拍 → 拿到初版成片 → 给出直白的视觉修改意见 → 获取修订版 → 验收通过。**
 
-Notice what the feedback looks like: it's never "make it better." It's always one concrete visual problem — "the mascot is cropped," "too zoomed in," "that looks like a checklist, not a terminal."
-
----
-
-## Thread 1 — Cinematic camera: the GitHub repo reveal
-
-> **User:** Now let's do one for this script line: "It's called OpenMontage. 25,000+ stars on GitHub. An open-source agentic video production system."
-
-> **Agent:** Concept — open tight on the repo header as the star button gets clicked, an odometer rolls past 25,000, then the camera pulls out to reveal the full repo page: file tree (`agents/`, `pipelines/`, `remotion/`, `skills/`, `tools/`), language bar, contributors, README with the mascot as the hero image. 6.4s, 1080×1920, 30fps. Camera keyframes in one `KEY_T` array, click at frame 64 if your VO pacing shifts.
->
-> *[delivers v1 render]*
-
-> **User:** The mascot is cut off — in the avatar and in the opening frame.
-
-> **Agent:** Fixed — mascot now fully fits inside the avatar circle, and the opening camera position starts further left so the full header is in frame from frame 0.
->
-> *[delivers v2 render]*
-
-> **User:** Approved. ✅
-
-**What to copy:** the request is just the script line. The agent picks the metaphor, the timing, and exposes the tuning constants. The revision request is one sentence naming exactly what's visually wrong.
+注意高质量反馈的写法：永远不要只说“改好看点”，而是每次指出一个具体的可见问题，例如“吉祥物被裁切了”、“镜头拉得太近”、“看起来像勾选列表不像终端”。
 
 ---
 
-## Thread 2 — Motion graphics: real screen recording + title
+## 范例 1：电影感运镜：GitHub 仓库展示
 
-> **User:** This beat: "It watches 50,000+ career pages." Here's a screen recording of their actual site — use the real footage, then show it firing off applications.
+> **用户：** 帮我为这句台词做一段视频：“它叫 OpenMontage，GitHub 上超过 25,000 星的开源 Agent 视频制作系统。”
+
+> **助手：** 构思方案：紧贴仓库顶部星标按钮被点击的瞬间开场，数字里程碑滚动越过 25,000，随后镜头拉远揭示完整仓库页面，包含目录树（`agents/`、`pipelines/`、`remotion/`、`skills/`、`tools/`）、语言条、贡献者以及带吉祥物主图的 README。规格 6.4 秒，1080×1920，30fps。摄像机关键帧统一放在 `KEY_T` 数组里，若旁白节奏变化可调整第 64 帧点击时机。
 >
-> *[attaches screen recording]*
+> *[交付 v1 成片]*
 
-> **Agent:** Built — your recording plays inside a rounded card, then swaps to an 8-card application run. 4.5s, 30fps. Swap timing is in `SWAP_FRAME`, click cadence in `CLICKS_START`, and the recording's in-point in `VIDEO_START_FROM`.
+> **用户：** 头像框里和开场第一帧的吉祥物都被截断了。
+
+> **助手：** 已修复：吉祥物现在完整居于头像圆圈内，开场机位也向左后移了一些，从第 0 帧就能完整看到顶部标题栏。
 >
-> *[delivers v1 render]*
+> *[交付 v2 成片]*
 
-> **User:** Rejected — the recording is too zoomed in and cropped. I want the full recording visible, with a bold black title on top: "Scanning 50,000+ career pages."
+> **用户：** 通过。
 
-> **Agent:** v2 — full recording visible in the card, bold black title above it. Same constants if you need to retime.
->
-> *[delivers v2 render]*
-
-> **User:** Approved. ✅
-
-**What to copy:** real product footage beats a rebuilt fake UI every time — hand the agent the recording. Note the title was allowed because "Scanning 50,000+ career pages" is *data the graphic is about*, not a restated narration line.
+**可复用的经验：** 需求只需要给出脚本节拍即可。由助手选择隐喻、节奏并暴露可调常量；修改意见只需用一句话点明具体哪里在视觉上不对。
 
 ---
 
-## Thread 3 — Terminal inserts: from fake checklist to authentic CLI
+## 范例 2：动态图形：真实产品录屏搭配数据标题
 
-> **User:** I need a carousel insert: installing a skill into the agent from the terminal. Dark, premium, feels like a real Mac terminal.
-
-> **Agent:** *[delivers v1: a dark panel with rounded checklist rows, checkbox icons, and status chips]*
-
-> **User:** This looks like a SaaS checklist UI, not a terminal. Nobody's terminal has checkboxes. I want real CLI output — a typed command, plain flowing text, the little `◇` progress rows with a `✓` at the end of each line, a blinking cursor.
-
-> **Agent:** Rebuilt as authentic CLI — command types character-by-character (`~ $ codex skills load carousel-qa`), big green ASCII word, then `◇ skill added: ...` rows revealing top-down with trailing `✓`, blinking block cursor, and the whole window floating in with 3D perspective tilt.
+> **用户：** 这一段文案是：“它会持续扫描超过 50,000 个招聘页面。”这是他们官网的真实录屏，用真实素材展现，然后接上批量投递的画面。
 >
-> *[delivers v2 render]*
+> *[附上录屏文件]*
 
-> **User:** That's it. This is the style. ✅
+> **助手：** 已构建：真实录屏在圆角卡片中播放，随后切换为 8 张卡片并发投递运行。时长 4.5 秒，30fps。切换帧位于 `SWAP_FRAME`，点击节奏位于 `CLICKS_START`，录屏入点位于 `VIDEO_START_FROM`。
+>
+> *[交付 v1 成片]*
 
-**What to copy:** this rejection became the skill's authenticity rules (the `◇`/`✓` symbols, the no-checkbox ban, the perspective float). When you correct your agent, the correction is reusable — put it in the skill so you never give that note twice.
+> **用户：** 退回重改：录屏放大得太过头导致画面被裁了。我要看到完整录屏内容，上面加上粗黑字标题：“Scanning 50,000+ career pages.”
+
+> **助手：** v2 版本已调整为在卡片中完整显示录屏内容，并在上方放置粗黑字标题，微调常量保持不变。
+>
+> *[交付 v2 成片]*
+
+> **用户：** 通过。
+
+**可复用的经验：** 真实产品录屏永远优于凭空捏造的假界面，直接把素材交给助手即可。此处允许出现标题，是因为“Scanning 50,000+ career pages.”属于画面表达的真实数据核心，而不是对旁白的同义复述。
 
 ---
 
-## Thread 4 — Article highlights: three versions to the standard
+## 范例 3：终端演示：从假勾选清单变成真实 CLI
 
-> **User:** Make it look like a news article about the topic — clean editorial card — and then key phrases get highlighted like someone went over them with a marker.
+> **用户：** 我需要一段插播片段：在终端里给 Agent 安装技能。暗色风格，高级质感，像真实的 Mac 终端。
 
-> **Agent:** *[delivers v1: article card rendered as one flattened image, yellow highlight drawn over the text]*
+> **助手：** *[交付 v1：一个带圆角列表行、复选框图标和状态胶囊标签的暗色面板]*
 
-> **User:** The highlighter is sitting on top of the words — it should be *behind* the text, like a real marker on paper. And start the whole thing blurred, then sharpen in.
+> **用户：** 这看起来像一个 SaaS 勾选清单 UI，根本不像终端。谁的终端里会长满复选框？我要真实的 CLI 输出：逐字敲入命令、纯文本流式输出、带 `◇` 的进度行且行尾打上 `✓`，还要有闪烁的光标。
 
-> **Agent:** Rebuilt in layers — paper, then rough.js marker strokes, then live text on top — so the highlight draws behind the words. Added the 1-second blur-in and a slow zoom with a slight 3D rotation.
+> **助手：** 已按真实 CLI 重做：命令逐字打入（`~ $ agy skills load carousel-qa`），出现醒目的纯平终端大字，随后 `◇ skill added: ...` 各行从上到下显现并在行尾亮出 `✓`，末端带闪烁方块光标，整个窗口以 3D 透视倾斜入场。
 >
-> *[delivers v2 render]*
+> *[交付 v2 成片]*
 
-> **User:** Better, but the card clips at the edge when it rotates, and the second highlight starts before the blur is done.
+> **用户：** 就是这种质感，通过。
 
-> **Agent:** v3 — reduced the rotation so the card never leaves frame, highlights now start only after the blur finishes (~frame 40) and draw one at a time, left to right.
->
-> *[delivers v3 render — the reference clip shipped with this skill]*
-
-> **User:** This is the standard now. ✅
-
-**What to copy:** iteration converged because each round fixed named defects, then the final version was locked as "the standard" — which is exactly what the reference-review gate in `cinematic-camera` feeds on next time.
+**可复用的经验：** 这次退回意见直接沉淀成了 `terminal-inserts` 技能的硬规范，例如 `◇` 与 `✓` 符号、禁用复选框、3D 透视入场。当你纠正了助手一次，把规则写入技能文件，以后就再也不用重复强调第二遍。
 
 ---
 
-## The meta-pattern
+## 范例 4：文章高亮：三轮迭代立下视觉基准
 
-1. **Prompt with the script beat + any real assets**, not with implementation details.
-2. **Judge the render, not the code.** Watch it, name the single biggest visual problem, send it back.
-3. **One concrete note per round** beats a paragraph of vibes.
-4. **When a version is right, say so explicitly** — approved versions become the reference baseline for every future clip.
-5. **Turn repeated corrections into skill rules.** Every hard rule in these skills started life as feedback on a bad render.
+> **用户：** 做成一张有关该主题的新闻文章卡片，风格干净像报刊编辑部，然后关键短语像被荧光笔划过一样高亮出来。
+
+> **助手：** *[交付 v1：文章卡片压成了一张平面图片，黄色高亮直接盖在文字表面]*
+
+> **用户：** 荧光笔压到字上面了，它应该像纸上的真马克笔一样画在文字**背后**。而且开场要整张先虚化再清晰聚焦进来。
+
+> **助手：** 已改为分层实现：底层纸张、中间 rough.js 荧光笔笔触、最上层实时文本，确保笔触穿过文字下方；同时加入 1 秒虚化聚焦与缓慢推镜微旋。
+>
+> *[交付 v2 成片]*
+
+> **用户：** 好多了，但卡片旋转时边缘被裁掉了，而且第二条高亮在虚化还没结束时就开始画了。
+
+> **助手：** v3 已减小旋转角度保证卡片全程不裁边，高亮延迟到虚化彻底完成后大约第 40 帧才开始，且从左到右逐条绘制。
+>
+> *[交付 v3 成片：即本技能随附的参考示例成片]*
+
+> **用户：** 这就是以后的参考标准了。
+
+**可复用的经验：** 迭代之所以能收敛，是因为每一轮都精准修复一个明确缺陷，最终将满意版本锁定为“基准线”，这也正是 `cinematic-camera` 强制参考核查机制的来源。
+
+---
+
+## 通用协作心法
+
+1. **只传脚本节拍与真实素材**，不必一上来交代代码实现细节。
+2. **评判成片画面，而不是读代码**。看完渲染结果，点出最影响观感的那一个具体问题打回重修。
+3. **每轮一条具体意见**，胜过长篇大论的空泛描述。
+4. **某版做对了要明确拍板确认**，获批成片会直接成为后续新片段的视觉基线。
+5. **把反复纠正的经验固化成技能规则**，本工作流里的每一条硬规范都源于某次实际修片反馈。

@@ -1,43 +1,43 @@
-# Rejected patterns
+# 禁止模式清单
 
-Hard failures even when typography and rendering are clean.
+只要出现以下任一项，即使排版清晰、渲染干净也直接判定为不合格。
 
-## Generic beige/editorial prop slop
+## 廉价纸张与道具模板化
 
-- receipt, invoice, dossier, case file, clipboard, checklist
-- barcode, serial, rubber stamp, certificate, ticket, decorative price tag
-- one paper/card centered in a mostly empty frame
-- rows appearing while the camera slowly zooms
+- 小票、发票、档案袋、卷宗夹、写字板、勾选清单
+- 条形码、序列号、橡皮图章、证书、票券、装饰性价签
+- 空旷画幅中孤零零居中的单张卡片
+- 仅靠行列表逐条出现再配一段慢速推镜
 
-## Generic AI/SaaS slop
+## 廉价 AI / SaaS 模板化
 
-- floating glass card in a dark void
-- glowing badges/outlines, cyan-purple gradients
-- fake dashboard, browser chrome, product mark, metric, or activity
-- decorative status pills/tiny labels
-- disconnected card grid
+- 暗黑虚空中的悬浮玻璃拟态卡片
+- 发光角标、发光描边、青紫霓虹渐变
+- 伪造仪表盘、假浏览器外壳、假商标、编造的指标或动态
+- 装饰性状态胶囊标签或无意义小字标签
+- 互不关联的卡片网格
 
-A researched, faithful dashboard is allowed when the named product and relevant state genuinely call for it. A fake dashboard chosen because “AI tool” was mentioned is a hard failure.
+当指定产品及其业务状态确实需要界面展示时，允许依据调研证据忠实重现仪表盘；仅因为提到 AI 工具就硬造假仪表盘属于硬性失败。
 
-## Identity failure
+## 品牌识别失败
 
-- ignoring an exact supplied logo
-- redrawing or approximating a known logo
-- screenshot/search-thumbnail logo
-- baked checker/gray background when a transparent asset exists
-- obsolete/unverified mark used without checking current official identity
-- authentic name placed on invented UI
+- 无视用户已提供的精确标识
+- 自行重绘或近似临摹知名品牌标识
+- 直接截取搜索缩略图或整页截图当标识
+- 在存在透明资产时仍使用带灰白棋盘格底纹的假透明图片
+- 未核查官方当前品牌形象而使用过时标识
+- 把真实品牌名贴到凭空捏造的界面上
 
-## Decorative motion
+## 纯装饰性动效
 
-- scale/fade/stagger without causal meaning
-- slow zoom as the only camera idea
-- empty travel before action
-- unrelated particles, sweeps, pulses, cursor flourishes, or whips
+- 无因果含义的缩放、淡入或错峰弹出
+- 全片只靠缓慢放大作为唯一运镜
+- 动作发生前存在大段无意义空镜移动
+- 无关粒子、扫光、脉冲、花哨光标甩尾或急甩镜头
 
-## Fabricated proof
+## 伪造证据
 
-- invented prices, calculations, capabilities, UI, test results, ranks, engagement, controls, people, or states
-- fake serial, barcode, seal, or “unlocked” stamp
+- 编造价格、数值计算、能力特性、界面元素、测试结果、排名、互动量、控件、人物或运行状态
+- 伪造编号、条形码、印章或解锁徽章
 
-Use authentic product evidence or a reference-approved abstract mechanism. If evidence is missing, ask.
+必须使用真实产品证据，或采用经过参考机制认证的抽象表达。证据不足时直接向用户询问确认。

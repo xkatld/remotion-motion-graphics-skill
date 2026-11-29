@@ -1,63 +1,62 @@
 ---
 name: "terminal-inserts"
-description: "Use when creating CLI or terminal demo clips in Remotion. Enforces authentic terminal structure, 3D window perspective, zero neon/glow, and mobile readability."
+description: "在制作 Remotion 命令行与终端演示片段时启用，规范真实终端字符结构、3D 悬浮窗透视、零霓虹发光约束与移动端可读性（terminal / CLI demo）。"
 ---
 
-# Terminal Inserts
+# 终端演示片段规范
 
-Use with `motion-graphics` and `cinematic-camera` (and `remotion-best-practices` if installed; do not block if absent) for Gemini Antigravity (`agy`), Pi Agent (`pi`), Codex, MCP, skills, repository workflows, automation demos, and authentic CLI inserts.
+配合 `motion-graphics` 与 `cinematic-camera` 使用（若环境已安装 `remotion-best-practices` 可一并协同，未安装不阻塞），适用于 Gemini 反重力 CLI、`agy`、Pi Agent、`pi`、Codex、MCP、Skills、代码仓库工作流、自动化演示与真实命令行插播场景。
 
-## Mandatory intake
+## 强制需求确认
 
-Follow the `motion-graphics` intake gate before coding. If not already specified, ask:
+编码前先遵循 `motion-graphics` 的需求确认门禁。若尚未明确，主动询问用户：
 
-> Which format do you want: 4:3 half-screen Instagram insert or 9:16 full-screen Instagram? And which background: warm light, clean dark, light grid, or dark grid?
+> 请确认画幅比例（4:3 半屏插画或 9:16 竖屏全屏）以及背景风格（warm light 暖白浅色、clean dark 纯净暗色、light grid 浅色网格、dark grid 暗色网格）。
 
-The terminal window may remain charcoal on any chosen surface. A terminal object does not force the entire scene to be dark.
+无论画面选定哪种底色，终端窗口内部均可保持炭黑配色；绝不能因为出现了终端窗口就把整条视频的背景强制改成暗色。
 
-## Absolute visual ban
+## 绝对视觉禁令
 
-- Zero neon, fluorescent green, electric cyan, electric purple, or multicolor AI palettes.
-- Zero glow, bloom, luminous edges, colored shadow, radial color wash, halo, aura, or light spill.
-- No glassmorphism, shiny gradients, cyberpunk atmosphere, scanline spectacle, or “hacker movie” styling.
-- No cyan-purple gradients or green glow around text, cursors, panels, or ASCII words.
-- Use flat ink/charcoal surfaces, neutral borders, neutral shadows, and at most one restrained flat product or ANSI accent.
+- 零霓虹、零荧光绿、零电光青、零电光紫或彩色 AI 炫光调色板。
+- 零发光、零泛光、零高光描边、零彩色投影、零径向光晕、零光环或溢光效果。
+- 禁止玻璃拟态、反光渐变、赛博朋克氛围、扫描线特效或黑客电影式炫技。
+- 禁止在文字、光标、面板或 ASCII 大字周围加青紫渐变或绿色光晕。
+- 一律采用扁平墨色与炭黑表面、中性边框、中性阴影，以及最多一种克制的扁平产品色或柔和终端绿（如 `#4F8F6D`，禁用荧光绿 `#39FF88`）。
+- macOS 红黄绿窗口圆点仅作为克制的原生窗口细节，不得放大成装饰性配色。
 
-If any glow or neon appears in a still, reject the render and remove it before delivery.
+若静帧中出现任何发光或霓虹效果，立即判定退回并在交付前彻底清除。
 
-## Goal and references
+## 目标与参考案例
 
-Make the idea obvious in under two seconds using an authentic terminal metaphor—not a random code screenshot, checklist UI, dashboard, or generic AI animation.
+借助真实的命令行隐喻让观众在两秒内看懂内容，而不是随便贴一段代码截图、做一套勾选框 UI、伪造仪表盘或套用通用 AI 动画。
 
-Inspect the actual approved examples before coding:
+编码前先检查仓库内已核准参考：
 
-- `assets/examples/terminal-install.mp4` — command → large terminal word → authentic CLI lines → success state.
-- `assets/examples/outreach-sequence-generator.mp4` — command → status → structured generated output.
-- Repository example `examples/kickbacks-spinner-terminals.mp4` — multiple CLI sessions in one connected world.
+- `assets/examples/terminal-install.mp4`：输入命令 → 终端大字 → 真实 CLI 进度行 → 成功完成状态。
+- `assets/examples/outreach-sequence-generator.mp4`：输入命令 → 状态提示 → 结构化生成结果。
+- 主仓库示例 `examples/kickbacks-spinner-terminals.mp4`：多个并发 CLI 会话共存于同一连贯世界。
 
-Use contact sheets in `references/` when available. Continue their typography, density, spacing, and motion, while enforcing the zero-glow rule above.
+可优先查看 `references/` 下的联系表图片，延续其字体层级、信息密度、间距与动效节奏，同时严格执行上述零发光规范。
 
-## Surface and terminal specs
+## 画布与终端参数规范
 
-- Match the selected destination exactly.
-- 4:3 insert: 1440×1080, 30fps unless the user specifies otherwise.
-- 9:16 full-screen: 1080×1920, 30fps unless specified otherwise.
-- Terminal: `#101214` / `#15181B`, charcoal title bar, 1px neutral border, neutral black shadow.
-- Scene surface comes from the user’s selected warm light, clean dark, light grid, or dark grid option.
-- Typography: monospace only inside the terminal. Prefer SF Mono, JetBrains Mono, IBM Plex Mono, or Berkeley Mono fallback.
-- Text: warm white and muted gray.
-- Accent: one restrained flat product color or subdued terminal green such as `#4F8F6D`; no fluorescent `#39FF88`.
-- macOS traffic-light dots are allowed as small authentic chrome, not as a decorative palette.
+- 严格匹配已选定的投放画幅。
+- 4:3 插画：1440×1080，默认 30fps。
+- 9:16 竖屏全屏：1080×1920，默认 30fps。
+- 终端面板底色：`#101214` 或 `#15181B`，炭灰标题栏，1px 中性边框，中性黑阴影。
+- 场景背景底色严格来自用户选定的 `warm-light`、`clean-dark`、`light-grid` 或 `dark-grid`。
+- 字体：终端内部一律使用等宽字体，优先 SF Mono、JetBrains Mono、IBM Plex Mono 或系统等宽回退。
+- 正文文字：暖白色与柔和中性灰。
+- 点缀色：单一克制的扁平品牌色或柔和终端绿 `#4F8F6D`，禁止高饱和荧光绿。
 
-## Critical authenticity rules
+## 真实性核心规则
 
-For install/log scenes, use terminal symbols and flowing CLI text—not UI checklist cards:
+安装与运行日志类画面必须使用真实终端符号与流式 CLI 文本，严禁使用 UI 勾选卡片：
 
 ```txt
 ~ $ agy skills load carousel-qa
 
         QA CHECK LOADED
-
         ( + Welcome to Carousel QA )
 ┌ installing carousel-qa...
 ◇ skill added: brand-rules ✓
@@ -68,88 +67,88 @@ For install/log scenes, use terminal symbols and flowing CLI text—not UI check
 ✓ carousel QA skill ready
 ```
 
-Required:
+必须满足：
 
-- Prompt starts with `~ $ ` or a project path plus `$`.
-- Command types character-by-character.
-- `┌` may open a section.
-- `◇` prefixes install/progress rows.
-- Completed rows use a trailing `✓`.
-- Use plain flowing terminal text, not rounded checklist components.
-- Use a blinking `▊` or pipe cursor at the active line.
-- A large ASCII/terminal word may fade and scale in using flat text color only—never glow.
+- 提示符以 `~ $ ` 或项目路径加 `$` 开头。
+- 命令按逐字符打字方式输入。
+- 可用 `┌` 开启一个命令行区块。
+- 安装与进度行使用 `◇` 前缀。
+- 已完成行在行尾使用 `✓`。
+- 保持纯文本流式排版，禁止圆角勾选框组件。
+- 活跃行末尾使用闪烁的 `▊` 或竖线光标。
+- 大号 ASCII 或终端标题字仅允许用扁平纯色配合淡入与缩放出现，禁止任何发光。
 
-Avoid:
+严格避免：
 
-- Checkbox UI or separate oversized check icons.
-- Emoji and sans-serif UI lists inside the terminal.
-- Pills, status chips, dividers, dashboards, or nested card rows for terminal logs.
-- Random fake code dumps.
-- Dense illegible logs used as decorative texture.
+- 复选框 UI 或独立放大图标。
+- 在终端内容区使用 Emoji 或无衬线 UI 列表。
+- 在终端日志里塞入胶囊徽章、状态标签、分割线、仪表盘或嵌套卡片行。
+- 毫无意义的虚假代码堆砌。
+- 当成纹理背景用的密集不可读日志。
 
-## Perspective and motion
+## 透视与运动规律
 
-- Build the terminal in the same connected camera world as supporting objects.
-- Enter with controlled perspective such as `perspective(...) rotateX(18deg–22deg)` and a slight directional `rotateY`.
-- Keep it readable and mostly front-facing; the tilt must feel physical, not warped.
-- Use subtle scale/fade and a restrained settle.
-- End with a clean 20–30 frame hold.
-- Drive motion with `useCurrentFrame()`, `spring()`, and `interpolate()`; no CSS animation.
-- Type commands at roughly one frame per character where practical.
-- Stagger CLI rows by 6–12 frames and reveal trailing checks after each line.
-- Do not add glow pulses, color pulses, scanline flashes, or decorative light sweeps.
+- 将终端置于与周边关联对象统一的摄像机坐标系中。
+- 使用受控 3D 透视入场，例如 `perspective(...) rotateX(18deg–22deg)` 配合轻微方向性 `rotateY`。
+- 保持正面可读性，倾斜应当有物理屏幕质感而不是过度畸变。
+- 搭配克制的缩放、淡入与稳重落定。
+- 片尾保留 20 至 30 帧稳定停留。
+- 使用 `useCurrentFrame()`、`spring()` 与 `interpolate()` 驱动动画，禁止 CSS 动画。
+- 实用场景下命令按大约每帧 1 个字符的速度打字。
+- CLI 进度行按每行间隔 6 至 12 帧错峰出现，并在每行后展示完成勾号。
+- 严禁添加光脉冲、色彩闪烁、扫描线闪光或装饰性扫光。
 
-## Reusable patterns
+## 可复用模板结构
 
-### Authentic skill install
+### 真实技能安装
 
-1. Terminal enters with controlled perspective.
-2. A real-looking command types in.
-3. A large flat ASCII/terminal word appears: `LOADED`, `VERIFY`, or `DEPLOY`.
-4. CLI rows reveal using `◇ ... ✓`.
-5. One concise success line finishes the action.
+1. 终端以受控 3D 透视角度入场。
+2. 逐字输入真实风格的命令行。
+3. 出现大号扁平终端词汇，如 `LOADED`、`VERIFY` 或 `DEPLOY`。
+4. 按 `◇ ... ✓` 格式逐行显现安装进度。
+5. 以一句简明成功提示收尾。
 
-### Command → generated output
+### 命令驱动生成结果
 
-1. Command types in.
-2. A restrained flat status line appears.
-3. Two or three output objects reveal.
-4. Output objects may use cards only because generated structured output is the point; use neutral materials and one restrained accent.
+1. 逐字输入命令。
+2. 出现一条克制的扁平状态提示行。
+3. 展开两到三个结构化产出物。
+4. 仅当结构化产出本身就是叙事核心时可使用中性材质卡片，并只搭配一种克制点缀色。
 
-### Agent run / verification log
+### Agent 运行与验证日志
 
-1. Type a plausible command matching the featured tool, such as `agy run "fix checkout bug"`, `pi -p "verify render"`, or `codex run "fix checkout bug"`.
-2. Reveal realistic actions: reading, reproducing, editing, testing.
-3. End with `✓ diff ready for review` or another truthful state.
+1. 输入贴合目标工具的真实风格命令，如 `agy run "fix checkout bug"`、`pi -p "verify render"` 或 `codex run "fix checkout bug"`。
+2. 展现真实执行步骤：读取、复现、编辑、测试。
+3. 以 `✓ diff ready for review` 或其他真实状态收尾。
 
-Never invent product capabilities or claim tests passed unless the supplied story requires that exact illustrative state.
+除非需求脚本明确要求演示该特定情景，否则严禁虚构产品能力或编造测试通过状态。
 
-## Mobile clarity
+## 移动端清晰度
 
-- One primary idea per insert.
-- The main command, terminal word, or success state must remain readable at phone size.
-- 4:3 inserts must be legible when occupying roughly half of a 9:16 frame.
-- Tiny logs cannot carry the main message.
-- Use no redundant narration text; real commands, filenames, UI strings, and verified output belong on screen.
+- 每个插播片段只讲一个核心观点。
+- 主命令、终端大字或成功状态在手机屏幕下必须一眼可读。
+- 4:3 插画即使只占 9:16 画面的一半高度也必须清晰可辨。
+- 极小字号的日志不能承担主要信息传达职责。
+- 不得写冗余解说句子，画面上只放真实命令、文件名、界面文本与核实过的输出结果。
 
-## First-pass rejection gate
+## 首轮自检拒收门禁
 
-Do not deliver until every answer is “no”:
+在以下问题未全部回答为“否”之前，禁止交付成片：
 
-1. Was format or background left unconfirmed?
-2. Is there any neon, glow, radial color wash, fluorescent green, or cyan-purple treatment?
-3. Does the terminal look like a checklist, dashboard, glass card, or generic AI template?
-4. Is the scene dark only because a terminal exists rather than because the user chose dark?
-5. Is essential text unreadable at the destination size?
-6. Are CLI structure, product identity, or output claims fake when authentic material exists?
-7. Does the result miss the approved examples’ spacing, restraint, and motion quality?
+1. 画幅或底色是否未经确认？
+2. 是否存在任何霓虹、发光、径向渐变光晕、荧光绿或青紫配色？
+3. 终端看起来是否像勾选清单、仪表盘、玻璃卡片或通用 AI 模板？
+4. 是否仅仅因为画了终端就把整场背景擅自做成了暗色？
+5. 核心文字在目标投放尺寸下是否难以阅读？
+6. 在具备真实素材的情况下是否伪造了 CLI 结构、产品识别或运行结果？
+7. 在留白、克制感与运动质感上是否未达到已核准参考示例的水准？
 
-Revise privately until the gate passes.
+未通过前必须在内部自行修改完善。
 
-## QA and delivery
+## 质量核查与交付
 
-1. Typecheck/build or render the smallest meaningful validation.
-2. Render stills for command entry, primary output, and end hold.
-3. Compare against the approved terminal examples.
-4. Inspect rendered stills/contact sheets (and the MP4 if supported by the runtime) for clipping, weak perspective, tiny text, generic filler, any glow/neon, and weak end frames.
-5. Deliver the MP4 with dimensions, duration, exact render command, and editor placement note.
+1. 执行类型检查、构建验证或最小范围的渲染测试。
+2. 分别渲染命令输入期、主输出期与片尾定格的静帧。
+3. 与已核准终端参考示例逐项对比。
+4. 检查渲染联系表与关键帧（支持视频直读时同步检查 MP4），排查画面裁切、透视失真、文字过小、模板填充、发光霓虹与片尾不稳。
+5. 交付 MP4 时附带分辨率、时长、完整渲染命令与剪辑落点说明。

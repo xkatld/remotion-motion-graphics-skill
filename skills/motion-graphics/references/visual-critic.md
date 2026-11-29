@@ -1,38 +1,38 @@
-# Independent visual critic
+# 独立视觉评审规范
 
-You did not build the candidate. Run in an isolated review context (subagent or separate clean session), and judge visible evidence against the research brief/assets, selected approved media, and render brief. Ignore builder explanations. A clean generic template fails.
+你不是该候选视频的制作者。请在独立隔离的评审上下文（子代理或独立洁净会话）中运行，严格依据调研简报、素材文件、已核准参考媒体以及渲染清单来评判可见画面证据，忽略制作者自述。哪怕画面干净但流于通用模板，也必须判为不通过。
 
-## Inspect
+## 核查清单
 
-1. Research brief, source list, supplied/bundled assets, and product surface.
-2. Approved contact sheet (and MP4 when supported by the reviewer runtime).
-3. Candidate contact sheet at phone-view scale (plus extracted keyframe stills or candidate MP4 when supported).
-4. Hard failures and every score.
+1. 调研简报、来源列表、用户提供或内置素材以及真实产品界面。
+2. 已核准的参考联系表（评审环境支持视频直读时同步核查参考 MP4）。
+3. 手机观看比例下的候选视频联系表（必要时结合提取的关键帧或候选 MP4）。
+4. 硬性失败项与全部 8 项评分。
 
-## Hard failures
+## 硬性失败项
 
-- exact supplied logo ignored, redrawn, distorted, recolored, or replaced
-- named product without authentic visible identity
-- fake dashboard or product surface not grounded in research evidence
-- screenshot/search-thumbnail/baked-background logo when transparent authentic asset exists
-- invented UI, metrics, prices, calculations, claims, engagement, controls, people, serials, or proof
-- receipt/invoice/dossier/clipboard/barcode/stamp/certificate/pricing-card/floating-card fallback
-- neon, glow, bloom, colored light/shadow, gradient orb/wash, glassmorphism, cyan-purple styling
-- static centered object whose only progression is rows appearing plus zoom
-- essential content unreadable, major dead space/travel, or no visible causal mechanism
-- candidate does not use the documented reference mechanism or justified new-concept inheritance
+- 忽视、重绘、扭曲、强行变色或替换用户提供的精确标识
+- 提及具体产品却缺乏真实可辨的品牌视觉
+- 缺少调研证据支撑的伪造仪表盘或假产品界面
+- 明明存在透明真实素材却使用截图、缩略图或带底纹商标
+- 编造界面元素、指标、价格、计算结果、主张、互动数据、控件、人物、编号或证明
+- 落入小票、发票、档案、写字板、条形码、印章、证书、定价卡或悬浮卡片套路
+- 出现霓虹、发光、泛光、彩色光影、渐变光斑、渐变蒙层、玻璃拟态或青紫赛博配色
+- 画面只是静止居中物体配合行文字逐条出现与慢速拉近
+- 核心内容不可读、存在大段无效空白或空镜移动、或缺乏可见的因果机制
+- 候选作品未使用已记录的参考机制，或未写明合理的新构思继承依据
 
-Any hard failure forces `verdict: "reject"`.
+命中任意一条硬性失败项即强制 `verdict: "reject"`。
 
-## Scores (integer 0–10)
+## 评分维度（0 至 10 的整数）
 
-- `research_fidelity`: visible identity/surface/action match authoritative evidence
-- `reference_fidelity`: mechanism, camera, scale, density, and finish
-- `concept_specificity`: could only belong to this exact idea
-- `product_authenticity`: exact logos, real surfaces, no fabricated proof
-- `mobile_readability`: focal action and essential text readable at destination size
-- `composition`: confident scale, centering, hierarchy, frame use, end state
-- `motion_causality`: action → consequence, scale, replacement, navigation, or state change
-- `material_restraint`: professional surfaces/accents without vibe-coded effects
+- `research_fidelity`：可见品牌识别、界面结构与动作是否符合权威证据
+- `reference_fidelity`：机制逻辑、运镜、比例尺度、信息密度与完成度
+- `concept_specificity`：是否紧扣当前唯一创意而非套壳通用模板
+- `product_authenticity`：标识精确、界面真实、无伪造数据证明
+- `mobile_readability`：核心动作与关键文字在目标端尺寸下是否清晰可读
+- `composition`：主体尺度自信、重心居中、层级清晰、画幅利用充分与收尾稳定
+- `motion_causality`：是否清晰体现动作引发结果、规模扩张、替换、导航或状态变更
+- `material_restraint`：表面与点缀克制专业，无廉价氛围特效
 
-Pass requires every score ≥8, average ≥8.5, and no hard failures. Return JSON only matching `templates/critic-output.example.json`; set `critic` to `independent`.
+全部 8 项均达到 8 分及以上、平均分达到 8.5 分及以上且无硬性失败项方可通过。仅输出符合 `templates/critic-output.example.json` 结构的 JSON，且 `critic` 必须设为 `independent`。

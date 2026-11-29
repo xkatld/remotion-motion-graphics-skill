@@ -1,110 +1,108 @@
 ---
 name: "article-highlights"
-description: "Use when creating editorial or article-excerpt Remotion inserts with layered highlighter strokes, zero neon/glow, and mobile-safe typography."
+description: "在制作 Remotion 资讯、新闻或文章摘录重点高亮卡片时启用，规范纸张文本与荧光笔分层结构、零霓虹约束与移动端排版（article / highlight）。"
 ---
 
-# Article Highlights
+# 文章高亮卡片规范
 
-Use with `motion-graphics` and `cinematic-camera` (and `remotion-best-practices` if installed; do not block if absent) for news, release, trend, and article-proof moments where a terminal would feel forced.
+配合 `motion-graphics` 与 `cinematic-camera` 使用（若环境已安装 `remotion-best-practices` 可一并协同，未安装不阻塞），适用于资讯发布、行业趋势与文章证据展示等不适合强行套用终端的场景。
 
-## Mandatory intake
+## 强制需求确认
 
-Before coding, ask for any missing decision:
+编码前主动向用户确认缺失项：
 
-> Which format do you want: 4:3 half-screen Instagram insert or 9:16 full-screen Instagram? And which background: warm light, clean dark, light grid, or dark grid?
+> 请确认画幅比例（4:3 半屏插画或 9:16 竖屏全屏）以及背景风格（warm light 暖白浅色、clean dark 纯净暗色、light grid 浅色网格、dark grid 暗色网格）。
 
-- 4:3 insert: 1440×1080, designed to remain readable at roughly half of a 9:16 frame.
-- 9:16 full-screen: 1080×1920, respecting caption/interface zones.
-- Use 16:9 only when explicitly requested.
-- If the user delegates the background, use warm light.
+- 4:3 插画：1440×1080，在 9:16 画面中占约一半高度时仍需清晰可读。
+- 9:16 竖屏全屏：1080×1920，避开平台字幕与操作区遮挡。
+- 仅在用户明确指定时使用 16:9。
+- 若用户将底色选择权交由助手决定，统一使用 `warm-light`。
 
-The article paper can remain light on a clean-dark or dark-grid scene. Do not silently change the whole composition to dark.
+即使外层场景选择了 `clean-dark` 或 `dark-grid`，文章纸张卡片本身仍可保持浅色纸张质感，切勿因此擅自把整条视频强行改暗。
 
-## Absolute visual ban
+## 绝对视觉禁令
 
-Zero neon, glow, bloom, luminous edges, colored shadows, cyan-purple gradients, gradient orbs, radial color washes, glassmorphism, cyberpunk lighting, or vibe-coded AI decoration. Highlights must look like physical marker/paper treatment—not emitted light.
+零霓虹、零发光、零泛光、零高光边缘、零彩色投影、零青紫渐变、零渐变光斑、零径向色块渲染、零玻璃拟态、零赛博朋克光效与 AI 模板装饰。荧光笔标记必须呈现出实体马克笔落在纸面上的质感，绝不是屏幕自发光。
 
-Reject any prohibited treatment before delivery.
+发现任何禁用视觉效果必须在交付前剔除。
 
-## Approved reference
+## 已核准参考
 
-Inspect `assets/examples/article-highlight.mp4` and contact/reference frames before coding. Continue its editorial hierarchy, generous paper spacing, restrained marker treatment, slow camera, and legibility. Use the canonical repository gallery when local assets are unavailable: `https://github.com/xkatld/hakimi-4-video-workflow`.
+编码前先检查 `assets/examples/article-highlight.mp4` 及其联系表与参考帧，延续其编辑部排版层级、充裕纸面留白、克制马克笔处理、缓慢运镜与高可读性。若本地缺失参考资产，可查阅主仓库 `https://github.com/xkatld/hakimi-4-video-workflow`。
 
-## When to use
+## 适用场景
 
-Use for:
+- 资讯、版本发布或趋势变化节拍
+- 用于证明“某件事确实发生或上线”的证据镜头
+- 带有核心短语高亮的真实文章节选
+- 用编辑部图文证据比终端更清楚的非命令行场景
 
-- Informative/news/release/trend beats.
-- “Something changed or launched” proof.
-- Real article excerpts with meaningful highlighted phrases.
-- Non-terminal evidence where editorial material clarifies the point.
+涉及命令行、配置安装或 Agent 运行日志时请改用 `terminal-inserts`；涉及产品操作演示时请使用真实产品录屏或界面证据。
 
-Use `terminal-inserts` for CLI/setup/agent-run stories. Use authentic product footage/UI when the beat is a product demo.
+## 核心分层架构
 
-## Core architecture
+当荧光笔轨迹需要从文字背后穿过时，禁止将整张文章压平为单张图片。必须构建分层的 Remotion DOM 与 SVG 结构：
 
-Do not flatten the article when marker strokes must sit behind text. Build layered Remotion DOM/SVG:
+1. 已选定的场景背景层
+2. 带充裕安全内边距的纸张卡片层
+3. 位于纸张之上、文字之下的 rough.js 或 SVG 荧光笔层
+4. 位于最顶层的 DOM 或 SVG 文字层
 
-1. Selected scene surface.
-2. Editorial paper/card with generous safe padding.
-3. Rough.js/SVG marker layer above paper.
-4. DOM/SVG text above marker.
+必须清晰看到荧光笔笔触位于文字背后、纸张之上。
 
-The marker must sit visibly behind words and above paper.
+## 材质与排版规范
 
-## Material and layout
+- 纸张：暖白或米白色，配中性细边框与柔和中性阴影，禁止彩色发光阴影。
+- 字体层级：报刊编辑部排版，包含小号栏目眉题、大号衬线或编辑体标题、柔和的作者与日期行，以及最多 2 至 3 行精简正文。
+- 荧光笔颜色：克制的半透明实体马克笔颜色（如柔和暖黄），严禁荧光刺眼黄。
+- 必须使用真实的来源媒体、文章标识与用户提供文案，严禁凭空捏造刊物名称、日期、论断或引文。
+- 有意控制换行宽度，确保文字在发生旋转缩放后仍稳稳处于安全边距内。
+- 不要做成居中对齐的 PPT 封面，应当像一张真实的报刊或文章摘录页。
+- 若小标签、按钮或来源杂项在目标尺寸下看不清，直接删繁就简。
 
-- Paper: warm white/off-white with neutral border and soft neutral shadow; never colored glow.
-- Typography: editorial/news hierarchy—small section label, large serif/editorial headline, muted byline/date, and at most 2–3 short body lines.
-- Highlights: restrained semi-transparent physical marker color such as muted yellow; never fluorescent.
-- Use real article/source identity and supplied copy. Do not invent publications, dates, claims, or quotes.
-- Hard-wrap intentionally and keep text inside transformed safe margins.
-- Do not center like a title slide; it should feel like an authentic article excerpt.
-- Remove nonessential pills/buttons/source clutter if unreadable at destination size.
+## 动画节奏
 
-## Animation
+- 若参考案例包含模糊到聚焦的开场，可保留克制的短暂虚化聚焦过程，但虚化只是光学对焦，不能做成发光光晕。
+- 虚化聚焦阶段不得出现任何荧光笔标记。
+- 使用缓慢微小的镜头推进与克制的 3D 透视微旋。
+- 待画面完全清晰稳定后再开始绘制荧光笔笔触。
+- 每条高亮通过遮罩或擦除从左向右逐条绘制。
+- 多条高亮按先后顺序依次出现，禁止同时全亮。
+- 结尾时所有重点短语保持清晰可读，并留出稳定定格。
+- 使用 `useCurrentFrame()`、`spring()` 与 `interpolate()` 驱动动画，禁止 CSS 动画。
 
-- Begin with a brief restrained blur-to-focus only when it supports the approved reference; blur is optical focus, not glow.
-- No marker visible during the early focus phase.
-- Use a slow subtle camera push and restrained perspective rotation.
-- Start marker strokes after focus settles.
-- Draw each highlight left-to-right using a mask/wipe.
-- Sequence highlights; never reveal all at once.
-- End with all key phrases readable and a stable hold.
-- Drive animation with `useCurrentFrame()`, `spring()`, and `interpolate()`; no CSS animation.
+## 荧光笔绘制规则
 
-## Highlighter rules
+- 使用 `rough.js` 或不规则手绘感 SVG 路径。
+- 笔触层必须始终位于文字下方。
+- 保留适度手绘不规则感，不要画成完美的渐变矩形色块。
+- 只高亮有明确信息价值的核实短语，不要把整段话全部涂满。
+- 荧光笔透明度必须保证文字对比度清晰。
+- 禁止荧光刺眼黄、发光外溢、模糊光环或高亮发光边。
 
-- Use rough.js or an irregular SVG marker shape.
-- Marker remains behind text.
-- Slight imperfection is good; a perfect gradient rectangle is not.
-- Highlight only meaningful verified phrases, not whole paragraphs.
-- Marker opacity must preserve text contrast.
-- No fluorescent yellow, light emission, blur halo, or glowing edge.
+## 禁止复述旁白
 
-## No redundant narration
+当文章或出处原文就是画面要展示的证据时允许直接呈现原文；禁止为了填充画面而额外加一行与旁白内容完全重复的大标题。仅保留真实摘录正文与最简结构元信息。
 
-Article/source text may appear when it is the actual evidence. Do not add a separate headline that merely repeats the spoken VO. Use only the authentic excerpt and minimal structural metadata.
+## 首轮自检拒收门禁
 
-## First-pass rejection gate
+在以下问题未全部回答为“否”之前，禁止交付成片：
 
-Do not deliver until every answer is “no”:
+1. 画幅或底色是否未经确认？
+2. 画面中是否存在霓虹、发光、自发光荧光笔、彩色投影、渐变渲染或玻璃拟态？
+3. 来源媒体、文章身份或观点声明是否存在伪造？
+4. 卡片是否像一张普通的居中标题幻灯片，而不是编辑部纸面？
+5. 核心文字在选定投放尺寸下是否难以阅读？
+6. 荧光笔是否盖住文字或提前出现在虚化阶段？
+7. 镜头运动是否导致纸张边缘被裁切或产生无效空镜？
+8. 最终成片的克制感与完成度是否未达到已核准参考的标准？
 
-1. Was format or background unconfirmed?
-2. Is there neon, glow, luminous marker treatment, colored shadow, gradient wash, or glassmorphism?
-3. Is the source/article identity or claim invented?
-4. Is the card a generic centered title slide instead of an editorial surface?
-5. Is any key text unreadable at the selected Instagram placement?
-6. Does marker sit above/obscure text or appear too early?
-7. Does the camera crop the paper or create empty travel?
-8. Does the result miss the approved reference’s restraint and polish?
+未通过前必须在内部自行修改完善。
 
-Revise privately until the gate passes.
+## 质量核查与交付
 
-## QA and delivery
-
-1. Typecheck or run the smallest meaningful validation.
-2. Render an early no-highlight still, a mid-stroke still, a final-highlight still, and the end hold.
-3. Confirm the marker is invisible early, behind text, and complete at the end.
-4. Inspect for clipping, unreadable copy, invented source details, neon/glow, and weak framing.
-5. Deliver MP4 with dimensions, duration, exact render command, and editor placement note.
+1. 执行类型检查或最小范围的构建验证。
+2. 渲染四张关键静帧：开场无高亮帧、绘制中段帧、高亮完成帧以及片尾定格帧。
+3. 核查早期无笔触、笔触位于文字背后、结尾完整清晰。
+4. 检查画面有无裁切、字小难读、虚构来源、发光霓虹与构图松散。
+5. 交付 MP4 时附带分辨率、时长、完整渲染命令与剪辑落点说明。

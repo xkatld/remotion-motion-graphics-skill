@@ -1,16 +1,16 @@
-# Bundled logo library
+# 内置图标素材库
 
-Copy these local assets into the project before rendering. They are starting points for identity, not permission to imply endorsement. Trademarks remain the property of their owners; follow current brand terms and replace with an exact user-supplied or official brand-kit asset when available.
+渲染前先将以下本地素材复制到目标工程中再引用。这些文件仅用于品牌识别起点，不代表官方背书；商标权归原权利方所有，若用户提供了精确素材或获取到官方品牌规范文件，应优先替换使用。
 
-- `assets/logos/claude-mark.svg` — user-approved Promptible production asset; monochrome Claude/Anthropic mark.
-- `assets/logos/deepseek.svg` — Simple Icons curated vector, source `https://cdn.simpleicons.org/deepseek`.
-- `assets/logos/google-gemini.svg` — Simple Icons curated vector, source `https://cdn.simpleicons.org/googlegemini`.
-- `assets/logos/github.svg` — Simple Icons curated vector, source `https://cdn.simpleicons.org/github`.
-- `assets/logos/notion.svg` — Simple Icons curated vector, source `https://cdn.simpleicons.org/notion`.
-- `assets/logos/linear.svg` — Simple Icons curated vector, source `https://cdn.simpleicons.org/linear`.
-- `assets/logos/cursor.svg` — Simple Icons curated vector, source `https://cdn.simpleicons.org/cursor`.
-- `assets/logos/playwright.svg` — user-approved transparent Promptible production asset.
-- `assets/logos/openai-codex-mark.png` — user-approved transparent Promptible production asset; use for Codex/OpenAI-related graphics only when it matches the current product identity.
-- `assets/logos/slack.png` — user-approved transparent Promptible production asset; replace with official SVG when supplied/found.
+- `assets/logos/claude-mark.svg`：单色 Claude / Anthropic 标识。
+- `assets/logos/deepseek.svg`：Simple Icons 矢量图标，来源 `https://cdn.simpleicons.org/deepseek`。
+- `assets/logos/google-gemini.svg`：Simple Icons 矢量图标，来源 `https://cdn.simpleicons.org/googlegemini`。
+- `assets/logos/github.svg`：Simple Icons 矢量图标，来源 `https://cdn.simpleicons.org/github`。
+- `assets/logos/notion.svg`：Simple Icons 矢量图标，来源 `https://cdn.simpleicons.org/notion`。
+- `assets/logos/linear.svg`：Simple Icons 矢量图标，来源 `https://cdn.simpleicons.org/linear`。
+- `assets/logos/cursor.svg`：Simple Icons 矢量图标，来源 `https://cdn.simpleicons.org/cursor`。
+- `assets/logos/playwright.svg`：透明背景 Playwright 矢量标识。
+- `assets/logos/openai-codex-mark.png`：透明背景 Codex / OpenAI 标识，仅在产品识别匹配时使用。
+- `assets/logos/slack.png`：透明背景 Slack 标识，若获取到官方 SVG 应优先替换。
 
-Do not assume the library is current forever. Check an official page when identity appears changed. Do not fabricate a missing logo. Do not convert a low-quality raster or screenshot into a pretend SVG.
+不要假定内置图标永久保持最新。当发现品牌视觉已变更时应核查官方页面。禁止凭空捏造缺失标识，禁止把低清位图或截图直接伪装成 SVG。

@@ -1,50 +1,50 @@
 ---
 name: "cinematic-camera"
-description: "Use when designing continuous-scene Remotion camera movement and choreography. Enforces shared keyframe camera rigs, reference review, zero-neon rules, and delivery QA."
+description: "在设计连续世界 Remotion 运镜与画面调度时启用，规范共享关键帧摄像机支架、参考核查、零霓虹约束与首轮自检（camera rig / choreography）。"
 ---
 
-# Cinematic Camera
+# 电影感运镜系统
 
-Use with `motion-graphics` (and `remotion-best-practices` if installed; do not block if absent). Build one connected world and move a shared camera through it instead of popping disconnected panels into a void.
+配合 `motion-graphics` 使用（若环境已安装 `remotion-best-practices` 可一并协同，未安装不阻塞）。核心思路是构建一个连贯的统一世界，通过共享摄像机在其中穿梭，而不是让彼此割裂的卡片在虚空中生硬弹出。
 
-## Mandatory intake
+## 强制需求确认
 
-Before planning or coding, follow the `motion-graphics` intake gate. If missing, ask:
+在规划或编码前先走完 `motion-graphics` 的入口确认。若仍有缺失项，直接向用户提问：
 
-> Which format do you want: 4:3 half-screen Instagram insert or 9:16 full-screen Instagram? And which background: warm light, clean dark, light grid, or dark grid?
+> 请确认画幅比例（4:3 半屏插画 1440×1080 或 9:16 竖屏全屏 1080×1920）以及背景风格（warm light 暖白浅色、clean dark 纯净暗色、light grid 浅色网格、dark grid 暗色网格）。
 
-Do not silently default to 9:16 or dark. If the user delegates the choice, use warm light.
+禁止静默默认使用 9:16 或暗色背景。若用户将选择权交由助手决定，统一使用 `warm-light`。
 
-## Absolute visual ban
+## 绝对视觉禁令
 
-This skill never introduces neon, glow, bloom, luminous edges, colored shadows, gradient orbs, radial color washes, cyan-purple gradients, glassmorphism, or cyberpunk lighting. Camera movement cannot turn a restrained scene into a vibe-coded AI demo. Product accents remain flat and restrained.
+本技能严禁引入霓虹、发光、泛光、高光边、彩色投影、渐变光斑、径向色块渲染、青紫渐变、玻璃拟态或赛博朋克光效。运镜无法把廉价模板感挽救成高级作品，产品点缀色彩必须保持扁平与克制。
 
-## Mandatory approved-reference gate
+## 强制已核准参考核查门禁
 
-Complete before planning or coding:
+在规划方案或编写代码前必须完成：
 
-1. Inspect the latest 3–5 approved renders relevant to the same project, product, aspect ratio, placement, or visual mechanism.
-2. Open source compositions and inspect camera keyframes, timing, spacing, typography, colors, density, entrances, exits, and end holds.
-3. Inspect representative contact sheets or extracted frames (and actual MP4 clips when the runtime supports video reading); filenames alone are insufficient.
-4. Inventory authentic assets: logos, mascots, screenshots, recordings, footage, and prior outputs.
-5. Write a short beat map explaining how the clip continues the approved system.
-6. If no project reference exists, use the locked fallback: warm off-white physical/editorial world, dark ink, muted neutrals, one restrained flat brand accent, neutral shadows, and zero decorative effects.
+1. 查看与当前项目、产品、画幅比例、投放位置或视觉机制最相关的 3 至 5 个已核准成片。
+2. 打开参考源码，核对摄像机关键帧、节奏时长、留白间距、字体层级、配色、信息密度、入场退场与片尾停留。
+3. 查看实际联系表或抽取的关键帧图片（运行环境支持视频直读时同步查看 MP4），严禁只看文件名猜画面。
+4. 盘点真实可用资产：商标、吉祥物形象、截图、录屏、实拍素材与既往成片。
+5. 编写简短的节拍规划，说明本片如何延续已核准的视觉体系。
+6. 若无既有项目参考，使用锁定兜底规范：暖白物理质感或编辑部风格世界、深墨文字、柔和中性灰、单一克制扁平品牌色、中性阴影、零装饰特效。
 
-Reference priority: same video → same product/series → same aspect ratio/use case → other approved repository examples → locked fallback.
+参考优先级：同一视频系列 → 同一产品系列 → 同一画幅或使用场景 → 仓库其余已核准案例 → 锁定兜底规范。
 
-Canonical gallery: `https://github.com/xkatld/hakimi-4-video-workflow`
+标准示例仓库地址：`https://github.com/xkatld/hakimi-4-video-workflow`
 
-Recent approved work is the baseline, not optional inspiration. Do not invent a new aesthetic for novelty.
+近期已核准作品是基准线而非可选灵感，不要为了标新立异而另起炉灶发明新画风。
 
-## Core idea
+## 核心构思
 
-Build one world larger than the viewport. Open tight on an action, hold while it completes, reveal context, travel to the contrast/payoff, then settle.
+搭建一个尺寸大于视口的统一空间。先紧贴正在发生的动作开场，停留等待主动作完成，再拉远揭示更大系统背景，随后推向对比或回报结果，最后稳定收尾。
 
-Panels may exist, but they must share a world and meaningful spatial relationship. Avoid disconnected cards appearing independently in empty space.
+画面中可以有多个面板，但它们必须共存于同一个世界并具备明确的空间关系，避免在空旷背景里孤立蹦出散落的卡片。
 
-## Camera rig
+## 摄像机支架实现
 
-Use one shared keyframe timeline for focal point and zoom:
+使用同一组共享关键帧时间轴同时控制焦点坐标与缩放倍率：
 
 ```tsx
 const ease = Easing.inOut(Easing.cubic);
@@ -74,70 +74,70 @@ const z = interpolate(frame, KEY_T, [/* zoom */], {
       transformOrigin: `${fx}px ${fy}px`,
     }}
   >
-    {/* Entire scene in world coordinates */}
+    {/* 全部场景元素共用同一套世界坐标 */}
   </div>
 </AbsoluteFill>
 ```
 
-- Dimensions come from the confirmed format, never a hidden default.
-- World width is usually 2–2.5 times viewport width.
-- Repeated adjacent keys create holds.
-- Camera moves usually take 14–24 frames.
-- End with two nearly identical keys for a stable editor hold.
-- Camera, cursor, effects, and connected objects remain in one coordinate system.
+- 宽高尺寸严格来自已确认的画幅规格，禁止暗中写死默认尺寸。
+- 世界画布宽度通常为视口宽度的 2 至 2.5 倍。
+- 相邻关键帧重复同一数值即可制造镜头停留。
+- 单次镜头移动通常持续 14 至 24 帧。
+- 末尾放置两个几乎相等的关键帧，形成稳定的剪辑停留帧。
+- 摄像机、光标、效果层与关联对象必须处于同一坐标系内。
 
-## Choreography
+## 动作编排
 
-1. Open tight on something already moving.
-2. Hold while the primary action completes.
-3. Reveal its larger system.
-4. Travel to the contrast/payoff.
-5. Pull out while supporting objects finish in staggered sequence.
-6. Settle for a clean cut.
+1. 紧贴一个已经处于运动中的局部开场。
+2. 停留等待主动作完成。
+3. 拉出揭示其所在的完整系统。
+4. 移动至对比或收益结果位置。
+5. 镜头继续拉远，同时支撑元素按错峰顺序完成收束。
+6. 稳定落定以便干净切镜。
 
-Rules:
+编排原则：
 
-- Camera moves to the next action; action completes during the hold.
-- One primary action per beat.
-- Use micro-motion only to show state: typing, ticking, checking, playback, progress, cursor movement.
-- Prefer continuous transformation over scene replacement.
-- Prefer smooth travel over frantic whips.
-- Motion explains causality; it never compensates for a weak concept.
+- 摄像机只负责赶往下一个动作发生点，实际动作必须在停留期完成。
+- 每个节拍只突出一个主动作。
+- 微动效仅用于体现真实状态：打字、数字跳动、勾选、播放进度、光标移动。
+- 优先采用连续空间变换，而不是生硬的整屏切换。
+- 优先平稳流畅移动，避免浮夸急甩镜头。
+- 运动用来解释因果关系，永远不能用来掩盖创意空洞。
 
-## Authenticity and text
+## 真实性与文字约束
 
-- Use real logos, footage, screenshots, recordings, UI, and verified data when available.
-- Never substitute generic colored squares, fake marks, invented UI, or fake metrics.
-- Product names, filenames, counters, commands, progress, and real UI text are allowed.
-- Do not repeat narrated sentences or add explanatory badges because a frame feels empty.
+- 有条件时一律使用真实商标、实拍素材、真实截图、真实录屏与已核实数据。
+- 绝不用纯色方块、假图标、编造界面或虚假指标充数。
+- 允许保留产品名称、文件名、计数器、命令、进度行与真实界面文字。
+- 禁止在画面上重复朗读过的旁白整句，也不要因为觉得画面空就硬塞解释性角标。
 
-## First-pass rejection gate
+## 首轮自检拒收门禁
 
-Do not show a render until every answer is “no”:
+在以下问题未全部回答为“否”之前，禁止向用户展示成片：
 
-1. Was format or background unconfirmed?
-2. Is there any neon, glow, colored lighting, gradient wash, glass panel, or vibe-coded AI treatment?
-3. Is the scene a set of disconnected generic cards in a void?
-4. Is dark used without the user choosing it or an approved reference requiring it?
-5. Does camera movement decorate instead of guiding causality?
-6. Are authentic assets missing when available?
-7. Are essential elements unreadable at the chosen Instagram placement?
-8. Does the result fail to match approved reference spacing, density, materials, and motion rhythm?
+1. 画幅或底色是否未经确认？
+2. 画面中是否存在霓虹、发光、彩色光影、渐变光晕、玻璃拟态或 AI 模板感装饰？
+3. 场景是否只是虚空中互不关联的普通卡片集合？
+4. 是否在用户未指定且无参考要求的情况下擅自使用了暗色背景？
+5. 运镜是否只是为了炫技装饰而未引导因果关系？
+6. 明明有可用真实素材却漏用或替换？
+7. 核心信息在目标手机或半屏尺寸下是否难以辨认？
+8. 最终效果在留白间距、信息密度、材质克制与运动节奏上是否偏离已核准参考？
 
-Revise privately until the gate passes.
+未全部通过前必须在内部自行修改完善。
 
-## QA and delivery
+## 质量核查与交付
 
-1. Render stills for the opening, each camera destination, transition, payoff, and end hold.
-2. Compare beside approved references for framing, density, identity, material restraint, and polish.
-3. Verify authentic assets remain readable.
-4. Verify hold → move → hold and no action is hidden during travel.
-5. Inspect rendered stills/contact sheets (and the full MP4 if supported) for empty travel, crops, dead frames, generic filler, neon/glow, and weak end holds.
-6. Deliver only when it looks like the same approved visual system.
+1. 针对开场、每个摄像机停留点、转场、核心回报与片尾定格渲染静帧。
+2. 与已核准参考并排对比构图、密度、品牌识别、材质克制与完成度。
+3. 核查所有真实素材清晰可读。
+4. 核查“停留 → 移动 → 停留”节奏，确认没有重要动作被藏在运镜过程里。
+5. 检查完整联系表与关键帧（支持视频直读时同步检查完整 MP4），排查空镜、裁切、死帧、模板填充、发光霓虹与片尾不稳。
+6. 确认画面属于同一套成熟视觉体系后再交付。
 
-## Technical constraints
+## 技术硬约束
 
-- Drive motion with `useCurrentFrame()`, `spring()`, and `interpolate()`; no CSS animation.
-- `interpolate()` input ranges must be strictly increasing.
-- Keep worlds moderate; large blurred/shadowed layers are expensive and usually violate the visual rules.
-- Use tabular numerals for ticking data.
+- 仅允许使用 `useCurrentFrame()`、`spring()` 与 `interpolate()` 驱动动画，禁止 CSS 动画。
+- `interpolate()` 的输入帧数组必须严格单调递增。
+- 控制世界画布体积与阴影模糊层规模，过大的模糊或阴影层不仅渲染昂贵且通常违反视觉规范。
+- 跳动变化的数据必须使用等宽数字字体特性。

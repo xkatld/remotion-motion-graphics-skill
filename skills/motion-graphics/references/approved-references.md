@@ -1,66 +1,66 @@
-# Approved reference mechanisms
+# 已核准参考机制库
 
-Select by story mechanism. Inspect the bundled MP4 and contact sheet before coding.
+按叙事机制而非颜色进行选择。编码前必须核查捆绑的参考联系表或 MP4 视频。
 
 ## `openmontage-hook`
 
-For fragmented tools/stages collapsing into one coherent production system.
+适用场景：零散工具或阶段收束为统一的生产系统。
 
-- Opens tight on crowded real workflow surfaces.
-- Pulls back to reveal one connected world.
-- Surfaces physically collapse toward an authentic product/terminal center.
-- Finished outputs appear as consequences.
+- 紧贴拥挤的真实工作流界面开场。
+- 镜头拉远展现完整连通的统一世界。
+- 各类界面在物理运动上向真实产品或终端中心收束。
+- 最终产出物作为因果结果呈现。
 
 ## `openmontage-claude-pipeline`
 
-For a request moving through real production stages.
+适用场景：单一请求流经多个真实生产阶段。
 
-- One connected pipeline, not disconnected scenes.
-- Camera follows causality from input through work into output.
-- Each destination is a distinct step; travel bridges them.
+- 构建一条连贯流水线，而不是彼此割裂的场景。
+- 镜头沿着因果链条从输入穿过处理过程到达输出。
+- 每个停留点代表独立步骤，用运镜桥接各步骤。
 
 ## `tsenta-apply-faster`
 
-For slow manual work replaced by automation.
+适用场景：慢速手工劳动被自动化替代。
 
-- Opens inside an authentic form at readable task scale.
-- Action/time evidence establishes the old way.
-- Camera reveals accumulated work, then authentic product actions.
-- Cursor actions cause visible state changes and a scale payoff.
+- 在可读任务尺度下于真实表单内部开场。
+- 用操作耗时或过程证据交代传统低效方式。
+- 镜头拉出呈现累积工作量，随后转入真实产品自动化操作。
+- 光标操作触发明确的状态变化与规模化回报。
 
 ## `tsenta-one-click-wall`
 
-For one action creating a large result.
+适用场景：单次触发带来规模化产出。
 
-- Opens tight on one authentic product action.
-- Click causes the state change.
-- Pullback reveals a coherent wall of related results.
-- Scale is spatial, not an arbitrary chart/headline.
+- 紧贴单一真实产品操作动作开场。
+- 点击行为直接引发状态改变。
+- 镜头后撤展现出成排关联产出的结果墙。
+- 规模感通过空间阵列体现，而不是随意的图表或大字标题。
 
 ## `kickbacks-same-run-editor`
 
-For an AI/code/tool action inside an authentic working surface.
+适用场景：AI、代码或工具动作直接发生在真实工作界面中。
 
-- Editor/product UI is the world, not a decorative card.
-- Camera follows the exact action/state changing.
-- Detail and payoff remain attached to the working context.
+- 编辑器或产品 UI 本身就是世界，而非装饰性卡片。
+- 镜头紧随具体动作与状态变更过程。
+- 细节与回报始终附着在当前工作上下文中。
 
 ## `smartlead-prewarmed-burn`
 
-For a product action causing a metric/system state consequence.
+适用场景：产品操作引发指标或系统状态的直接变化。
 
-- Faithful product UI supplies identity.
-- Cursor launches the action.
-- Verified system states change as direct consequences.
-- Camera is restrained because authentic UI and causality carry the story.
+- 忠实还原的产品界面提供品牌与结构辨识度。
+- 由光标触发动作。
+- 已验证的系统状态作为直接因果结果发生变化。
+- 保持克制的镜头运动，让真实界面与因果链条自己讲故事。
 
-## Selection
+## 选用对照
 
-- fragmentation → consolidation: `openmontage-hook`
-- sequential production workflow: `openmontage-claude-pipeline`
-- manual labor → automation: `tsenta-apply-faster`
-- one action → massive scale: `tsenta-one-click-wall`
-- action inside real editor/tool: `kickbacks-same-run-editor`
-- product action → system consequence: `smartlead-prewarmed-burn`
+- 零散到聚合：`openmontage-hook`
+- 顺序生产流水线：`openmontage-claude-pipeline`
+- 手工劳动到自动化：`tsenta-apply-faster`
+- 单次点击到大规模阵列：`tsenta-one-click-wall`
+- 真实编辑器或工具内操作：`kickbacks-same-run-editor`
+- 产品动作到系统状态变化：`smartlead-prewarmed-burn`
 
-A new concept is allowed. Document why it fits the exact beat better, then inherit camera grammar, scale, restraint, and causal motion from the closest reference. Combine no more than two mechanisms. Novelty cannot become generic decoration.
+允许提出更贴合当前文案的新构思，但必须说明其为何更适合该节拍，并从最接近的参考机制中继承镜头语法、比例尺度、克制原则与因果动效。最多组合两种机制，不得借创新之名堆砌装饰。

@@ -1,40 +1,40 @@
-# Research and authentic assets
+# 调研与真实素材规范
 
-Run this course before concept work. Keep it narrow and cacheable.
+在构思视觉方案前先运行最小且可缓存的调研流程。
 
-## Source priority
+## 素材来源优先级
 
-1. Exact user attachment or project asset. Never replace it.
-2. Bundled `assets/logos/` asset with provenance in `references/logo-library.md`.
-3. Official brand kit or official product/company domain.
-4. Official docs, help center, press kit, or public product page.
-5. Reputable curated vector source only when official files are unavailable; record that it is a fallback.
+1. 用户提供的精确附件或项目内既有素材，严禁私自替换。
+2. 内置 `assets/logos/` 中带出处记录的素材，见 `references/logo-library.md`。
+3. 官方品牌规范包或产品官网域名。
+4. 官方文档、帮助中心、新闻资料包或公开产品页面。
+5. 仅在官方文件不可得时使用可靠矢量图库兜底，并记录其为备用来源。
 
-Use 1–3 authoritative pages normally; four is the hard maximum. Stop when identity, real surface, relevant action, and claim provenance are known. Do not perform broad trend research.
+常规情况下查阅 1 至 3 个权威页面即可，硬性上限为 4 个。拿到品牌视觉、真实界面结构、核心动作及数据出处后立即收口，不要做宽泛行业趋势调研。
 
-## Asset rules
+## 资产处理规则
 
-- Download/copy assets into the project; never hotlink them in a render.
-- Prefer a transparent SVG, then transparent high-resolution PNG/WebP.
-- Reject SVGs containing scripts, event handlers, `foreignObject`, remote references, data URLs, or JavaScript URLs.
-- Reject screenshots of logos, search thumbnails, watermarks, baked checker/gray backgrounds, approximate redraws, emoji substitutes, and AI-generated brand marks.
-- Keep brand geometry, colors, clear space, and aspect ratio intact. No glow, texture, 3D extrusion, recoloring, or decorative effects unless the official brand system requires it.
-- Supplied assets outrank the bundled library. A newer exact user-provided logo must replace an older cached one.
+- 将素材下载或复制到项目本地再引用，禁止在渲染代码中使用远程外链。
+- 优先使用透明 SVG，其次使用透明高分辨率 PNG 或 WebP。
+- 拒绝包含 `<script>`、事件处理属性、`foreignObject`、外部远程引用、`data:` URL 或 `javascript:` URL 的不安全 SVG。
+- 拒绝商标截图、搜索缩略图、水印图、带棋盘格或灰底的假透明图、近似重绘、Emoji 替代或 AI 生成的品牌标识。
+- 完整保留品牌几何比例、颜色、安全留白与宽高比。除非官方品牌系统明确要求，不得添加发光、纹理、3D 挤出、强行换色或装饰特效。
+- 用户后补的精确素材优先级高于本地缓存，必须替换旧缓存。
 
-## Product-surface research
+## 产品界面调研
 
-For `product-ui`, capture a real dashboard/app/docs surface that shows the relevant action or state. Learn only what the beat needs:
+当视觉模式为 `product-ui` 时，需获取能体现当前动作或状态的真实仪表盘、应用或文档界面，且只提取该节拍所需的信息：
 
-- navigation and panel structure
-- exact feature names and short UI labels
-- brand color/material behavior
-- where the action begins and what visibly changes
-- which values are verified and which must not appear
+- 导航与面板层级结构
+- 精确的功能名称与简短界面标签
+- 品牌色彩与材质表现方式
+- 动作从哪里触发，以及界面上什么地方发生可见变化
+- 哪些数值有真实出处，哪些数值禁止出现
 
-A faithful stylized reconstruction may simplify density for mobile, but cannot invent controls, metrics, prices, activity, people, or outcomes. If no authentic surface is available, ask the user instead of building a fake SaaS dashboard.
+允许为适配移动端可读性而做高保真简化重构，但绝不能编造控件、指标、价格、动态、人员或结果。若找不到真实界面证据，应向用户索取而非自行伪造界面。
 
-For `logo-system`, authentic logos plus documented relationships may be enough. For `terminal`, use authentic commands/output structure. For `editorial`, use the real article/page evidence. For `abstract`, web/logo research is optional, but the concept/reference brief is still required.
+对于 `logo-system`，真实标识加已核实的关联关系通常已足够；对于 `terminal`，采用真实命令与输出结构；对于 `editorial`，采用真实文章或页面证据；对于 `abstract`，网页与商标调研可选，但仍须完成方案与参考比对简报。
 
-## Token-efficient cache
+## 省流缓存机制
 
-Store research under `.promptible/research/`. The gate hashes the brief, source list, logo/surface assets, visual mode, and selected reference. An unchanged hash returns `RESEARCH CACHE HIT`; reuse it without rereading pages. Refresh only when the product/version, user assets, claim, or visual mechanism changes.
+调研产物统一保存在 `.promptible/research/` 下。门禁脚本会对简报、来源列表、商标与界面资产、视觉模式及选定参考机制计算哈希；若指纹未变则返回 `RESEARCH CACHE HIT`，可直接复用而无需重复抓取页面。仅当产品版本、用户素材、数据口径或视觉机制变化时重新刷新。
