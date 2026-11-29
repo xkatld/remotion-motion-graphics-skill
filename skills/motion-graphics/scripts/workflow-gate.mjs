@@ -91,8 +91,18 @@ function verified_file(file_path, expected_sha, label) {
   return actual;
 }
 
-function resolve_in_project(project_dir, target_file) {
-  return path.resolve(project_dir, target_file);
+function assert_inside_project(project_dir, resolved_path, label = 'path') {
+  const root = path.resolve(project_dir);
+  const target = path.resolve(resolved_path);
+  const rel = path.relative(root, target);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    die(`${label} must stay inside project directory (${root}): ${target}`);
+  }
+  return target;
+}
+
+function resolve_in_project(project_dir, target_file, label = 'path') {
+  return assert_inside_project(project_dir, path.resolve(project_dir, target_file), label);
 }
 
 function validate_source(value) {
@@ -482,13 +492,47 @@ function cmd_qa(args) {
   console.log(`DELIVERY AUTHORIZED (${qa_mode}, average ${average.toFixed(2)})`);
 }
 
+function cmd_clean(args) {
+  const project_dir = path.resolve(typeof args.project === 'string' ? args.project : '.');
+  const scope = typeof args.scope === 'string' ? args.scope.trim() : 'all';
+  const dry_run = Boolean(args['dry-run']);
+  const scope_map = {
+    cache: [STATE_DIR_NAME],
+    assets: ['public/audio', 'public/assets', 'public/research'],
+    out: ['out']
+  };
+  if (scope !== 'all' && !scope_map[scope]) {
+    die('--scope must be one of cache, assets, out, all');
+  }
+  const targets = scope === 'all'
+    ? [...scope_map.cache, ...scope_map.assets, ...scope_map.out]
+    : scope_map[scope];
+  const processed = [];
+  for (const rel_path of targets) {
+    const abs_path = resolve_in_project(project_dir, rel_path, 'clean target');
+    if (!fs.existsSync(abs_path)) continue;
+    if (!dry_run) {
+      fs.rmSync(abs_path, {recursive: true, force: true});
+    }
+    processed.push(rel_path);
+  }
+  console.log(JSON.stringify({
+    ok: true,
+    projectDir: project_dir,
+    scope,
+    dryRun: dry_run,
+    items: processed
+  }, null, 2));
+}
+
 const [command, ...rest] = process.argv.slice(2);
 const args = parse_args(rest);
-if (!['research', 'init', 'inspect', 'candidate', 'qa'].includes(command)) {
-  die('usage: workflow-gate.mjs <research|init|inspect|candidate|qa> [options]');
+if (!['research', 'init', 'inspect', 'candidate', 'qa', 'clean'].includes(command)) {
+  die('usage: workflow-gate.mjs <research|init|inspect|candidate|qa|clean> [options]');
 }
 if (command === 'research') cmd_research(args);
 if (command === 'init') cmd_init(args);
 if (command === 'inspect') cmd_inspect(args);
 if (command === 'candidate') cmd_candidate(args);
 if (command === 'qa') cmd_qa(args);
+if (command === 'clean') cmd_clean(args);

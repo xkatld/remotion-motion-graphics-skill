@@ -4,6 +4,16 @@ import {spawnSync} from 'node:child_process';
 
 const DEFAULT_STT_ENDPOINT = 'https://tts-voice-magic.mr-k.workers.dev/v1/audio/transcriptions';
 
+function resolve_in_project(project_dir, target_path, label = 'output path') {
+  const root = path.resolve(project_dir);
+  const resolved = path.resolve(root, target_path);
+  const rel = path.relative(root, resolved);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    die(`${label} must stay inside project directory (${root}): ${resolved}`);
+  }
+  return resolved;
+}
+
 function die(message) {
   console.error(`REVERSE PROBE ERROR: ${message}`);
   process.exit(1);
@@ -280,9 +290,10 @@ async function cmd_analyze(args) {
   const style_id = typeof args['style-id'] === 'string'
     ? args['style-id'].trim()
     : path.basename(video_path, path.extname(video_path)).toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
-  const out_dir = path.resolve(
+  const out_dir = resolve_in_project(
     project_dir,
-    typeof args['out-dir'] === 'string' ? args['out-dir'] : `.hakimi-workflow/styles/${style_id}`
+    typeof args['out-dir'] === 'string' ? args['out-dir'] : `.hakimi-workflow/styles/${style_id}`,
+    'reverse out-dir'
   );
   const threshold = args['scene-threshold'] !== undefined ? Number(args['scene-threshold']) : 0.28;
   const max_shots = args['max-shots'] !== undefined ? Number(args['max-shots']) : 15;

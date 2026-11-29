@@ -5,6 +5,16 @@ import {spawnSync} from 'node:child_process';
 const DEFAULT_TTS_ENDPOINT = 'https://tts-voice-magic.mr-k.workers.dev/v1/audio/speech';
 const DEFAULT_VOICE = 'zh-CN-XiaoxiaoNeural';
 
+function resolve_in_project(project_dir, target_path, label = 'output path') {
+  const root = path.resolve(project_dir);
+  const resolved = path.resolve(root, target_path);
+  const rel = path.relative(root, resolved);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    die(`${label} must stay inside project directory (${root}): ${resolved}`);
+  }
+  return resolved;
+}
+
 function die(message) {
   console.error(`AUDIO SYNC ERROR: ${message}`);
   process.exit(1);
@@ -94,7 +104,7 @@ async function cmd_tts(args) {
   const default_pitch = args.pitch !== undefined ? String(args.pitch) : '0';
   const default_style = typeof args.style === 'string' ? args.style : 'general';
   const retries = args.retries !== undefined ? Number(args.retries) : 2;
-  const out_dir = path.resolve(project_dir, typeof args['out-dir'] === 'string' ? args['out-dir'] : 'public/audio');
+  const out_dir = resolve_in_project(project_dir, typeof args['out-dir'] === 'string' ? args['out-dir'] : 'public/audio', 'tts out-dir');
 
   let items = [];
   if (typeof args.input === 'string') {
@@ -103,7 +113,7 @@ async function cmd_tts(args) {
     const parsed = JSON.parse(fs.readFileSync(input_path, 'utf8'));
     items = Array.isArray(parsed) ? parsed : (parsed.scenes ?? []);
   } else if (typeof args.text === 'string') {
-    const out_file = typeof args.out === 'string' ? args.out : 'speech.mp3';
+    const out_file = typeof args.out === 'string' ? args.out : 'public/audio/speech.mp3';
     items = [{id: 'single', text: args.text, out: out_file}];
   } else {
     die('tts requires --input <scenes.json> or --text "..."');
@@ -119,7 +129,7 @@ async function cmd_tts(args) {
     const text = item.text ?? item.input;
     if (typeof text !== 'string' || !text.trim()) die(`empty text for item ${id}`);
     const out_path = item.out
-      ? path.resolve(project_dir, item.out)
+      ? resolve_in_project(project_dir, item.out, 'tts output file')
       : path.join(out_dir, `vo-${id}.mp3`);
     fs.mkdirSync(path.dirname(out_path), {recursive: true});
     const payload = {
@@ -142,7 +152,7 @@ async function cmd_tts(args) {
   }
 
   if (typeof args.manifest === 'string') {
-    const manifest_path = path.resolve(project_dir, args.manifest);
+    const manifest_path = resolve_in_project(project_dir, args.manifest, 'tts manifest');
     fs.mkdirSync(path.dirname(manifest_path), {recursive: true});
     fs.writeFileSync(manifest_path, `${JSON.stringify({endpoint, scenes: results}, null, 2)}\n`);
   }
@@ -270,13 +280,13 @@ function cmd_sync(args) {
   };
 
   if (typeof args['out-json'] === 'string') {
-    const out_json = path.resolve(project_dir, args['out-json']);
+    const out_json = resolve_in_project(project_dir, args['out-json'], 'sync out-json');
     fs.mkdirSync(path.dirname(out_json), {recursive: true});
     fs.writeFileSync(out_json, `${JSON.stringify(summary, null, 2)}\n`);
   }
 
   if (typeof args['out-md'] === 'string') {
-    const out_md = path.resolve(project_dir, args['out-md']);
+    const out_md = resolve_in_project(project_dir, args['out-md'], 'sync out-md');
     fs.mkdirSync(path.dirname(out_md), {recursive: true});
     const lines = [
       '# 音画同步时间轴与停顿帧表',
@@ -308,8 +318,8 @@ function cmd_sheet(args) {
   const video_arg = args.video ?? 'out/candidate.mp4';
   const video_path = path.resolve(project_dir, video_arg);
   if (!fs.existsSync(video_path)) die(`video missing: ${video_path}`);
-  const out_sheet = path.resolve(project_dir, typeof args['out-sheet'] === 'string' ? args['out-sheet'] : '.hakimi-workflow/candidate-contact-sheet.jpg');
-  const out_probe = path.resolve(project_dir, typeof args['out-probe'] === 'string' ? args['out-probe'] : '.hakimi-workflow/candidate-probe.json');
+  const out_sheet = resolve_in_project(project_dir, typeof args['out-sheet'] === 'string' ? args['out-sheet'] : '.hakimi-workflow/candidate-contact-sheet.jpg', 'out-sheet');
+  const out_probe = resolve_in_project(project_dir, typeof args['out-probe'] === 'string' ? args['out-probe'] : '.hakimi-workflow/candidate-probe.json', 'out-probe');
   fs.mkdirSync(path.dirname(out_sheet), {recursive: true});
   fs.mkdirSync(path.dirname(out_probe), {recursive: true});
 
@@ -346,7 +356,7 @@ function cmd_frames(args) {
   const bins = resolve_media_bins(project_dir);
   const video_path = path.resolve(project_dir, typeof args.video === 'string' ? args.video : die('--video is required'));
   if (!fs.existsSync(video_path)) die(`video missing: ${video_path}`);
-  const out_dir = path.resolve(project_dir, typeof args['out-dir'] === 'string' ? args['out-dir'] : '.hakimi-workflow/ref-frames');
+  const out_dir = resolve_in_project(project_dir, typeof args['out-dir'] === 'string' ? args['out-dir'] : '.hakimi-workflow/ref-frames', 'frames out-dir');
   const count = args.count !== undefined ? Number(args.count) : 12;
   const width = args.width !== undefined ? Number(args.width) : 960;
   fs.mkdirSync(out_dir, {recursive: true});

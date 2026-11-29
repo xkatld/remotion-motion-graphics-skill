@@ -209,3 +209,21 @@ node <skill-dir>/scripts/workflow-gate.mjs qa \
 ```
 
 仅在输出 `DELIVERY AUTHORIZED` 后才允许交付 MP4 成片，并附带分辨率、时长、总帧数、渲染命令与剪辑说明。
+
+## 项目内固定存储与清理规范
+
+所有缓存、素材与输出产物必须严格存放在当前目标项目根目录下，严禁写入系统 `TEMP`、`/tmp`、用户家目录或 `<skill-dir>` 安装目录；若用户提供了项目外的素材文件，先复制到当前项目的 `public/assets/` 或 `.hakimi-workflow/` 内再引用。
+
+项目内目录分工：
+
+- **缓存与过程产物（可随时查看或删除）**：`.hakimi-workflow/`（含门禁 JSON、调研缓存、参考抽帧、风格反推档案与联系表）
+- **媒体素材（可随时查看或删除）**：`public/audio/`、`public/assets/`、`public/research/`
+- **视频输出（可随时查看或删除）**：`out/`
+- **环境与源码配置（清理时保留）**：`package.json`、`tsconfig.json`、`node_modules/`、`src/`、`.agents/` 或 `.pi/`
+
+快速安全清理命令（仅清理产物，不碰环境配置与源码）：
+
+```bash
+node <skill-dir>/scripts/workflow-gate.mjs clean --project . --scope all --dry-run
+node <skill-dir>/scripts/workflow-gate.mjs clean --project . --scope all
+```

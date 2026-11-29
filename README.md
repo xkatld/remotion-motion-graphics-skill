@@ -66,6 +66,13 @@ bash ../hakimi-4-video-workflow/install.sh
 1. **反推风格**：执行 `node <skill-dir>/scripts/reverse-probe.mjs analyze --video ref.mp4 --style-id my-style`，查看镜头联系表并输出 `.hakimi-workflow/styles/my-style/style-profile.json` 与 `STYLE.md`。
 2. **复用风格制作新视频**：在 `workflow-gate.mjs research` 与 `init` 中传入 `--style-profile .hakimi-workflow/styles/my-style/style-profile.json`，结合 `audio-sync.mjs tts` 与 `sync` 按提取的配色、运镜与配音参数生成全新内容视频。
 
+## 开箱即用提示词模板
+
+不想来回回答确认问题，可直接复制模板填空后发送给 Agent：
+
+- **反推模板**：[`templates/reverse-video-prompt.md`](templates/reverse-video-prompt.md)（支持单反推，或反推后直接用新文案出片）
+- **启动模板**：[`templates/start-video-prompt.md`](templates/start-video-prompt.md)（支持从零启动制作，或直接套用已反推风格出片）
+
 ## 工作流概览
 
 1. **需求确认**：明确画幅比例（`4:3`、`9:16`、`16:9`）、底色风格与制作类型（短片插播或配音长视频）。
@@ -74,11 +81,30 @@ bash ../hakimi-4-video-workflow/install.sh
 4. **配音同步与构建**：调用 `audio-sync.mjs tts` 与 `sync` 生成音画帧表，随后编写 Remotion 场景代码并渲染 `out/candidate.mp4`。
 5. **取证与放行**：执行 `audio-sync.mjs sheet` 与 `workflow-gate.mjs candidate`，提交评审 JSON 后运行 `workflow-gate.mjs qa --mode strict|fast` 获取 `DELIVERY AUTHORIZED`。
 
+## 缓存、素材存储与一键清理
+
+所有运行缓存与素材均严格限制在当前项目根目录内，绝不写入系统临时目录或技能目录，方便人工随时查看与清理：
+
+| 分类 | 项目内固定路径 | 清理建议 |
+| --- | --- | --- |
+| 缓存与过程产物 | `.hakimi-workflow/` | 含门禁状态、调研缓存、参考抽帧、反推风格档案与联系表，可随时整夹查看或清理 |
+| 配音与图片素材 | `public/audio/`、`public/assets/`、`public/research/` | 制作新项目前可按需清空 |
+| 视频渲染输出 | `out/` | 成片与候选视频输出位置 |
+| 环境与配置 | `package.json`、`tsconfig.json`、`node_modules/`、`.agents/`、`.pi/` | 清理时保留，无需重装环境 |
+
+可通过内置命令预览或安全清理（`--scope` 可选 `cache`、`assets`、`out`、`all`）：
+
+```bash
+node <skill-dir>/scripts/workflow-gate.mjs clean --project . --scope all --dry-run
+node <skill-dir>/scripts/workflow-gate.mjs clean --project . --scope all
+```
+
 ## 目录结构
 
 ```text
 hakimi-4-video-workflow/
 ├── skills/               # 核心技能、参考文档与门禁/音画脚本
+├── templates/            # 开箱即用启动模板与反推模板
 ├── docs/                 # 提示词示例
 ├── examples/             # 参考示例视频
 ├── previews/             # 预览动图
