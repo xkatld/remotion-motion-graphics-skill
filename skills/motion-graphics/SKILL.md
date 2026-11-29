@@ -32,7 +32,7 @@ description: "在制作 Remotion 短片或长视频解说工程时启用，负�
 
 ## 阶段 2：调研与真实素材
 
-先阅读 `references/research-and-assets.md` 与 `references/logo-library.md`。若为多分镜配音长视频或自带外部参考视频，同步阅读 `references/long-form-sync.md` 与 `references/voicecraft-tts.md`。
+先阅读 `references/research-and-assets.md` 与 `references/logo-library.md`。若为多分镜配音长视频或自带外部参考视频，同步阅读 `references/long-form-sync.md` 与 `references/voicecraft-tts.md`。若需先从参考视频反推可复用风格档案，或直接复用已反推出的 `style-profile.json`，联动 `style-reverse` 技能执行。
 
 在构思视觉方案前先运行最小化的有效调研流程：
 
@@ -71,22 +71,17 @@ node <skill-dir>/scripts/workflow-gate.mjs research \
   --surface public/research/ui.png
 ```
 
-若使用用户提供的参考 MP4：
+若使用用户提供的参考 MP4 或 `style-reverse` 反推出的风格档案：
 
 ```bash
-node <skill-dir>/scripts/audio-sync.mjs frames \
-  --project . \
-  --video ref.mp4 \
-  --out-dir .hakimi-workflow/ref-frames \
-  --count 12
-
 node <skill-dir>/scripts/workflow-gate.mjs research \
   --project . \
   --research-mode abstract \
   --visual-mode abstract \
-  --product "自定义参考视频" \
+  --product "新视频主题" \
   --reference custom \
   --reference-video ref.mp4 \
+  --style-profile .hakimi-workflow/styles/<style-id>/style-profile.json \
   --brief .hakimi-workflow/research-brief.md
 ```
 

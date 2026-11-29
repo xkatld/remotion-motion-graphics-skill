@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "styleId": "warm-editorial-remotion",
+  "sourceVideo": "ref.mp4",
+  "media": {
+    "format": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 39.0
+  },
+  "classification": {
+    "visualSource": "code-render",
+    "contentType": "explainer-narration",
+    "narrativeDriver": "voiceover-plus-visual"
+  },
+  "visualStyle": {
+    "backgroundMode": "warm-light",
+    "palette": {
+      "bgPrimary": "#FAF5EC",
+      "bgSecondary": "#F3E8D6",
+      "surface": "#FFFFFF",
+      "textPrimary": "#3D312A",
+      "textSecondary": "#6E5D52",
+      "accentPrimary": "#E2A856",
+      "accentSecondary": "#E8997A",
+      "border": "rgba(61, 49, 42, 0.12)"
+    },
+    "typography": {
+      "headingStyle": "加粗无衬线居中主标题",
+      "bodyStyle": "紧凑卡片短句与数据标签",
+      "tabularNums": true
+    },
+    "layoutRules": [
+      "顶部保留极简主题胶囊栏",
+      "角色或主视觉居中或左右双栏对齐",
+      "四周保留安全呼吸留白"
+    ]
+  },
+  "motionGrammar": {
+    "cameraMode": "scene-sequence",
+    "transitionType": "clean-cut-with-spring-enter",
+    "easingStyle": "spring-damping-16-plus-cubic-inout",
+    "leadInFrames": 10,
+    "leadOutFrames": 20,
+    "paceSummary": "每场 3 至 9 秒，停顿处切分视觉焦点"
+  },
+  "packaging": {
+    "subtitleStyle": "底部深描边暖白字幕条",
+    "captionPosition": "bottom-safe-zone",
+    "persistentChrome": "顶部主题胶囊标题",
+    "highlightMethod": "暖金高亮与缩放聚焦"
+  },
+  "voicecraft": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "speed": 1.0,
+    "pitch": "0",
+    "style": "affectionate",
+    "speechCadence": "语速适中，每句停顿约 0.35 至 0.6 秒"
+  },
+  "hardConstraints": {
+    "mustKeep": [
+      "暖米白柔和底色与深棕墨色对比",
+      "每场前后呼吸留白与音画精确对齐",
+      "禁止裁切角色或核心图形"
+    ],
+    "mustAvoid": [
+      "高饱和青紫霓虹发光",
+      "玻璃拟态炫光面板",
+      "字幕遮挡核心图表或人物面部"
+    ]
+  }
+}

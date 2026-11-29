@@ -10,11 +10,13 @@
 | 模块 | 职责 | 路径 |
 | --- | --- | --- |
 | `motion-graphics` | 全流程总控、需求确认、素材与参考核查、配音同步调度及门禁审批 | [`skills/motion-graphics/SKILL.md`](skills/motion-graphics/SKILL.md) |
+| `style-reverse` | 反推任意参考视频视觉风格、运镜、字幕与配音气质，生成可复用 `style-profile.json` | [`skills/style-reverse/SKILL.md`](skills/style-reverse/SKILL.md) |
 | `cinematic-camera` | 连续场景镜头系统、关键帧运镜编排与参考素材核查 | [`skills/cinematic-camera/SKILL.md`](skills/cinematic-camera/SKILL.md) |
 | `terminal-inserts` | 命令行与终端演示样式、3D 透视入场与排版规范 | [`skills/terminal-inserts/SKILL.md`](skills/terminal-inserts/SKILL.md) |
 | `article-highlights` | 资讯与文章卡片、分层荧光笔标记动效 | [`skills/article-highlights/SKILL.md`](skills/article-highlights/SKILL.md) |
-| `workflow-gate.mjs` | 门禁状态机脚本，支持 2 至 600 秒、`custom` 外部参考及 `strict` / `fast` 双审批模式 | [`skills/motion-graphics/scripts/workflow-gate.mjs`](skills/motion-graphics/scripts/workflow-gate.mjs) |
+| `workflow-gate.mjs` | 门禁状态机脚本，支持 2 至 600 秒、`custom` 外部参考、`--style-profile` 与 `strict` / `fast` 双模式 | [`skills/motion-graphics/scripts/workflow-gate.mjs`](skills/motion-graphics/scripts/workflow-gate.mjs) |
 | `audio-sync.mjs` | VoiceCraft 默认 TTS 批量合成、`ffprobe`/`ffmpeg` 音画停顿帧对齐、多宫格联系表与参考抽帧 | [`skills/motion-graphics/scripts/audio-sync.mjs`](skills/motion-graphics/scripts/audio-sync.mjs) |
+| `reverse-probe.mjs` | 自动探测视频基线、切镜分布、分镜关键帧抽取、镜头联系表及音频停顿分析 | [`skills/style-reverse/scripts/reverse-probe.mjs`](skills/style-reverse/scripts/reverse-probe.mjs) |
 
 ## 安装方式
 
@@ -58,6 +60,11 @@ bash ../hakimi-4-video-workflow/install.sh
 - 自动测算音频时长与静音停顿换算帧号：`node <skill-dir>/scripts/audio-sync.mjs sync --dir public/audio/main --out-json .hakimi-workflow/sync-timeline.json`
 - 生成跨平台多宫格联系表与探测信息：`node <skill-dir>/scripts/audio-sync.mjs sheet --video out/candidate.mp4`
 - 外部参考视频抽帧分析：`node <skill-dir>/scripts/audio-sync.mjs frames --video ref.mp4`
+
+## 风格反推与复刻闭环
+
+1. **反推风格**：执行 `node <skill-dir>/scripts/reverse-probe.mjs analyze --video ref.mp4 --style-id my-style`，查看镜头联系表并输出 `.hakimi-workflow/styles/my-style/style-profile.json` 与 `STYLE.md`。
+2. **复用风格制作新视频**：在 `workflow-gate.mjs research` 与 `init` 中传入 `--style-profile .hakimi-workflow/styles/my-style/style-profile.json`，结合 `audio-sync.mjs tts` 与 `sync` 按提取的配色、运镜与配音参数生成全新内容视频。
 
 ## 工作流概览
 

@@ -153,6 +153,15 @@ function validate_brief(file_path, heading_pairs, min_chars = 200) {
   return file_sha256(file_path);
 }
 
+function load_style_profile(project_dir, file_arg) {
+  const resolved = resolve_in_project(project_dir, file_arg);
+  const parsed = read_json(resolved, 'style profile');
+  if (!parsed.styleId || !parsed.visualStyle || !parsed.motionGrammar) {
+    die('style profile must include styleId, visualStyle, and motionGrammar');
+  }
+  return {path: resolved, sha256: file_sha256(resolved), styleId: parsed.styleId};
+}
+
 function cmd_research(args) {
   const p = paths_for(args.project);
   const research_mode = required(args, 'research-mode');
@@ -193,8 +202,11 @@ function cmd_research(args) {
     if (!fs.existsSync(resolved_video)) die(`custom reference video missing: ${resolved_video}`);
     custom_video = {path: resolved_video, sha256: file_sha256(resolved_video)};
   }
+  const style_profile = typeof args['style-profile'] === 'string'
+    ? load_style_profile(p.project, args['style-profile'])
+    : null;
   const cache_key = crypto.createHash('sha256').update(JSON.stringify({
-    research_mode, visual_mode, product, reference_id, brief_sha, sources, logos, surfaces, custom_video
+    research_mode, visual_mode, product, reference_id, brief_sha, sources, logos, surfaces, custom_video, style_profile
   })).digest('hex');
   if (fs.existsSync(p.research)) {
     const old = read_json(p.research, 'research manifest');
@@ -203,6 +215,9 @@ function cmd_research(args) {
       for (const item of [...old.logos, ...old.surfaces]) verify_asset(item);
       if (old.customReferenceVideo) {
         verified_file(old.customReferenceVideo.path, old.customReferenceVideo.sha256, 'custom reference video');
+      }
+      if (old.styleProfile) {
+        verified_file(old.styleProfile.path, old.styleProfile.sha256, 'style profile');
       }
       console.log('RESEARCH CACHE HIT');
       return;
@@ -218,6 +233,7 @@ function cmd_research(args) {
     product,
     referenceId: reference_id,
     customReferenceVideo: custom_video,
+    styleProfile: style_profile,
     brief,
     briefSha: brief_sha,
     sources,
@@ -226,6 +242,7 @@ function cmd_research(args) {
   });
   console.log('RESEARCH READY');
   console.log(`Reference selected: ${reference_id}`);
+  if (style_profile) console.log(`Style profile bound: ${style_profile.styleId}`);
 }
 
 function load_research(p, file_arg) {
@@ -236,6 +253,9 @@ function load_research(p, file_arg) {
   for (const item of [...(data.logos ?? []), ...(data.surfaces ?? [])]) verify_asset(item);
   if (data.customReferenceVideo) {
     verified_file(data.customReferenceVideo.path, data.customReferenceVideo.sha256, 'custom reference video');
+  }
+  if (data.styleProfile) {
+    verified_file(data.styleProfile.path, data.styleProfile.sha256, 'style profile');
   }
   if (data.referenceId !== 'custom' && !REFERENCES[data.referenceId]) {
     die('research reference is invalid');
@@ -260,6 +280,12 @@ function cmd_init(args) {
   }
   if (!Number.isFinite(tolerance) || tolerance <= 0 || tolerance > 10) {
     die('--tolerance must be between 0 and 10 seconds');
+  }
+  const style_profile = typeof args['style-profile'] === 'string'
+    ? load_style_profile(p.project, args['style-profile'])
+    : research_record.data.styleProfile ?? null;
+  if (style_profile) {
+    verified_file(style_profile.path, style_profile.sha256, 'style profile');
   }
   const ref_id = research_record.data.referenceId;
   let reference_video;
@@ -299,6 +325,7 @@ function cmd_init(args) {
     referenceSheet: reference_sheet,
     referenceVideoSha: reference_video_sha,
     referenceSheetSha: reference_sheet_sha,
+    styleProfile: style_profile,
     researchManifest: research_record.file,
     researchManifestSha: research_record.sha256,
     researchMode: research_record.data.researchMode,
@@ -311,6 +338,7 @@ function cmd_init(args) {
   });
   console.log(`REFERENCE READY: ${reference_video}`);
   if (reference_sheet) console.log(`CONTACT SHEET READY: ${reference_sheet}`);
+  if (style_profile) console.log(`STYLE PROFILE READY: ${style_profile.styleId}`);
   console.log('Build is not authorized. Inspect research and reference media, then run inspect.');
 }
 
@@ -320,6 +348,9 @@ function verify_research_from_manifest(manifest) {
   verified_file(research_data.brief, research_data.briefSha, 'research brief');
   for (const item of [...(research_data.logos ?? []), ...(research_data.surfaces ?? [])]) {
     verify_asset(item);
+  }
+  if (manifest.styleProfile) {
+    verified_file(manifest.styleProfile.path, manifest.styleProfile.sha256, 'style profile');
   }
   return research_data;
 }
