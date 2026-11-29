@@ -1,6 +1,6 @@
 {
   "critic": "independent",
-  "referenceId": "kickbacks-same-run-editor",
+  "referenceId": "custom",
   "verdict": "reject",
   "scores": {
     "research_fidelity": 7,
