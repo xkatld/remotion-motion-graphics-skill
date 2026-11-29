@@ -1,12 +1,12 @@
 # Independent visual critic
 
-You did not build the candidate. Judge visible evidence against the research brief/assets, selected approved media, and render brief. Ignore builder explanations. A clean generic template fails.
+You did not build the candidate. Run in an isolated review context (subagent or separate clean session), and judge visible evidence against the research brief/assets, selected approved media, and render brief. Ignore builder explanations. A clean generic template fails.
 
 ## Inspect
 
 1. Research brief, source list, supplied/bundled assets, and product surface.
-2. Approved MP4/contact sheet.
-3. Candidate MP4/contact sheet at phone-view scale.
+2. Approved contact sheet (and MP4 when supported by the reviewer runtime).
+3. Candidate contact sheet at phone-view scale (plus extracted keyframe stills or candidate MP4 when supported).
 4. Hard failures and every score.
 
 ## Hard failures

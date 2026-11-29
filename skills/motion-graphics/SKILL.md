@@ -1,20 +1,22 @@
 ---
 name: "motion-graphics"
-description: "Add cached official-asset and product research preflight before reference selection and build authorization."
+description: "Use when building Remotion motion-graphics videos. Enforces intake, cached official-asset research, reference preflight, evidence generation, and independent visual QA before delivery."
 ---
 
 # Motion Graphics for AI Videos
 
-Use with `remotion-best-practices` and `cinematic-camera`. This skill owns intake, research, authentic assets, reference selection, visual quality, and delivery authorization.
+Primary companion: `cinematic-camera` (also use `remotion-best-practices` if installed in the current environment; do not block if absent). This skill owns intake, research, authentic assets, reference selection, visual quality, and delivery authorization.
 
 ## Hard execution contract
 
 Every build must pass `scripts/promptible-gate.mjs`.
 
-Common paths:
+Resolve `<skill-dir>` from the active agent's skill directory in this priority order:
 
-- Claude Code: `.claude/skills/motion-graphics/scripts/promptible-gate.mjs`
-- Other agents: `.agents/skills/motion-graphics/scripts/promptible-gate.mjs`
+- Shared standard (Gemini Antigravity and Pi Agent): `.agents/skills/motion-graphics/`
+- Pi Agent project or global: `.pi/skills/motion-graphics/` or `~/.pi/agent/skills/motion-graphics/`
+- Gemini Antigravity global: `~/.gemini/config/skills/motion-graphics/`
+- Legacy compatibility: `.claude/skills/motion-graphics/`
 
 Do not write composition code until the script prints `BUILD AUTHORIZED`. Do not deliver a render until it prints `DELIVERY AUTHORIZED`. A failed command is a hard stop.
 
@@ -91,7 +93,7 @@ node <skill-dir>/scripts/promptible-gate.mjs init \
 
 `init` revalidates research/assets, verifies the bundled approved MP4/contact sheet by SHA-256, and writes `.promptible/render-brief.json`.
 
-Inspect the actual bundled MP4/contact sheet and the researched product evidence. Write `.promptible/reference-observations.md` with:
+Inspect the bundled contact sheet image (`.jpg`), extracted reference frames when needed, and the bundled MP4 directly if your agent runtime supports video reading, alongside the researched product evidence. Write `.promptible/reference-observations.md` with:
 
 ```markdown
 ## Composition
@@ -155,13 +157,18 @@ node <skill-dir>/scripts/promptible-gate.mjs candidate \
 
 ## Stage 6 — independent visual critic
 
-The builder cannot grade its own work. Start a separate clean critic/subagent with:
+The builder cannot grade its own work. Run the critic in an isolated clean context with:
 
 - `references/visual-critic.md`
 - research brief/manifest and authentic assets
-- selected approved MP4/contact sheet
-- candidate MP4/contact sheet
+- selected approved contact sheet (and MP4 if supported by the reviewer runtime)
+- candidate contact sheet (plus extracted keyframe stills if helpful, and candidate MP4 if supported)
 - `.promptible/render-brief.json`
+
+Execution by agent capability:
+
+- **Agents with native subagent tools** (such as Gemini Antigravity `invoke_subagent`): launch a fresh isolated critic subagent passing the file list above.
+- **Single-session agents without native subagent tools** (such as default Pi Agent setups): do not self-grade in the builder conversation. Run an isolated non-interactive CLI session (for example `pi -p` in a clean context with the evidence files) or stop, present the evidence paths, and request an external `.promptible/critic.json` from a fresh review session.
 
 The critic inspects actual media and returns JSON matching `templates/critic-output.example.json`. If independent review cannot run, stop; never self-approve.
 

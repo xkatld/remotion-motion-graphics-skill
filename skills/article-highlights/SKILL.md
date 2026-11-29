@@ -1,11 +1,11 @@
 ---
 name: "article-highlights"
-description: "Editorial Remotion article inserts with mandatory format/background intake, layered highlights, zero neon/glow, and mobile QA."
+description: "Use when creating editorial or article-excerpt Remotion inserts with layered highlighter strokes, zero neon/glow, and mobile-safe typography."
 ---
 
 # Article Highlights
 
-Use with `remotion-best-practices`, `motion-graphics`, and `cinematic-camera` for news, release, trend, and article-proof moments where a terminal would feel forced.
+Use with `motion-graphics` and `cinematic-camera` (and `remotion-best-practices` if installed; do not block if absent) for news, release, trend, and article-proof moments where a terminal would feel forced.
 
 ## Mandatory intake
 
@@ -28,7 +28,7 @@ Reject any prohibited treatment before delivery.
 
 ## Approved reference
 
-Inspect `assets/examples/article-highlight.mp4` and contact/reference frames before coding. Continue its editorial hierarchy, generous paper spacing, restrained marker treatment, slow camera, and legibility. Use the canonical repository gallery when local assets are unavailable: `https://github.com/Liamrjohnston/remotion-motion-graphics-skill`.
+Inspect `assets/examples/article-highlight.mp4` and contact/reference frames before coding. Continue its editorial hierarchy, generous paper spacing, restrained marker treatment, slow camera, and legibility. Use the canonical repository gallery when local assets are unavailable: `https://github.com/xkatld/hakimi-4-video-workflow`.
 
 ## When to use
 

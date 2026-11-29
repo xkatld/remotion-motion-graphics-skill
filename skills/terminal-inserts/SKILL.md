@@ -1,11 +1,11 @@
 ---
 name: "terminal-inserts"
-description: "Authentic, restrained Remotion terminal inserts with mandatory format/background intake and zero neon or glow."
+description: "Use when creating CLI or terminal demo clips in Remotion. Enforces authentic terminal structure, 3D window perspective, zero neon/glow, and mobile readability."
 ---
 
 # Terminal Inserts
 
-Use with `remotion-best-practices`, `motion-graphics`, and `cinematic-camera` for Claude Code, Codex, MCP, agents, skills, repository workflows, automation demos, and authentic CLI inserts.
+Use with `motion-graphics` and `cinematic-camera` (and `remotion-best-practices` if installed; do not block if absent) for Gemini Antigravity (`agy`), Pi Agent (`pi`), Codex, MCP, skills, repository workflows, automation demos, and authentic CLI inserts.
 
 ## Mandatory intake
 
@@ -54,7 +54,7 @@ Use contact sheets in `references/` when available. Continue their typography, d
 For install/log scenes, use terminal symbols and flowing CLI text—not UI checklist cards:
 
 ```txt
-~ $ codex skills load carousel-qa
+~ $ agy skills load carousel-qa
 
         QA CHECK LOADED
 
@@ -118,7 +118,7 @@ Avoid:
 
 ### Agent run / verification log
 
-1. Type a plausible command such as `codex run "fix checkout bug"`.
+1. Type a plausible command matching the featured tool, such as `agy run "fix checkout bug"`, `pi -p "verify render"`, or `codex run "fix checkout bug"`.
 2. Reveal realistic actions: reading, reproducing, editing, testing.
 3. End with `✓ diff ready for review` or another truthful state.
 
@@ -151,5 +151,5 @@ Revise privately until the gate passes.
 1. Typecheck/build or render the smallest meaningful validation.
 2. Render stills for command entry, primary output, and end hold.
 3. Compare against the approved terminal examples.
-4. Inspect the MP4 for clipping, weak perspective, tiny text, generic filler, any glow/neon, and weak end frames.
+4. Inspect rendered stills/contact sheets (and the MP4 if supported by the runtime) for clipping, weak perspective, tiny text, generic filler, any glow/neon, and weak end frames.
 5. Deliver the MP4 with dimensions, duration, exact render command, and editor placement note.

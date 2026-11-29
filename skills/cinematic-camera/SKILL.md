@@ -1,11 +1,11 @@
 ---
 name: "cinematic-camera"
-description: "Continuous-scene Remotion camera system with mandatory intake, approved-reference review, anti-neon rules, and first-pass QA."
+description: "Use when designing continuous-scene Remotion camera movement and choreography. Enforces shared keyframe camera rigs, reference review, zero-neon rules, and delivery QA."
 ---
 
 # Cinematic Camera
 
-Use with `remotion-best-practices` and `motion-graphics`. Build one connected world and move a shared camera through it instead of popping disconnected panels into a void.
+Use with `motion-graphics` (and `remotion-best-practices` if installed; do not block if absent). Build one connected world and move a shared camera through it instead of popping disconnected panels into a void.
 
 ## Mandatory intake
 
@@ -25,14 +25,14 @@ Complete before planning or coding:
 
 1. Inspect the latest 3–5 approved renders relevant to the same project, product, aspect ratio, placement, or visual mechanism.
 2. Open source compositions and inspect camera keyframes, timing, spacing, typography, colors, density, entrances, exits, and end holds.
-3. Inspect actual clips or representative frames; filenames alone are insufficient.
+3. Inspect representative contact sheets or extracted frames (and actual MP4 clips when the runtime supports video reading); filenames alone are insufficient.
 4. Inventory authentic assets: logos, mascots, screenshots, recordings, footage, and prior outputs.
 5. Write a short beat map explaining how the clip continues the approved system.
 6. If no project reference exists, use the locked fallback: warm off-white physical/editorial world, dark ink, muted neutrals, one restrained flat brand accent, neutral shadows, and zero decorative effects.
 
 Reference priority: same video → same product/series → same aspect ratio/use case → other approved repository examples → locked fallback.
 
-Canonical gallery: `https://github.com/Liamrjohnston/remotion-motion-graphics-skill`
+Canonical gallery: `https://github.com/xkatld/hakimi-4-video-workflow`
 
 Recent approved work is the baseline, not optional inspiration. Do not invent a new aesthetic for novelty.
 
@@ -132,7 +132,7 @@ Revise privately until the gate passes.
 2. Compare beside approved references for framing, density, identity, material restraint, and polish.
 3. Verify authentic assets remain readable.
 4. Verify hold → move → hold and no action is hidden during travel.
-5. Inspect the full MP4 for empty travel, crops, dead frames, generic filler, neon/glow, and weak end holds.
+5. Inspect rendered stills/contact sheets (and the full MP4 if supported) for empty travel, crops, dead frames, generic filler, neon/glow, and weak end holds.
 6. Deliver only when it looks like the same approved visual system.
 
 ## Technical constraints
