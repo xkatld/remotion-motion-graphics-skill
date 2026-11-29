@@ -383,12 +383,124 @@ function cmd_frames(args) {
   }, null, 2));
 }
 
+function write_wav_mono(file_path, samples, sample_rate = 24000) {
+  const num_samples = samples.length;
+  const buffer = Buffer.alloc(44 + num_samples * 2);
+  buffer.write('RIFF', 0);
+  buffer.writeUInt32LE(36 + num_samples * 2, 4);
+  buffer.write('WAVE', 8);
+  buffer.write('fmt ', 12);
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20);
+  buffer.writeUInt16LE(1, 22);
+  buffer.writeUInt32LE(sample_rate, 24);
+  buffer.writeUInt32LE(sample_rate * 2, 28);
+  buffer.writeUInt16LE(2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write('data', 36);
+  buffer.writeUInt32LE(num_samples * 2, 40);
+  for (let i = 0; i < num_samples; i++) {
+    const clamped = Math.max(-1, Math.min(1, samples[i]));
+    buffer.writeInt16LE(Math.round(clamped * 32767), 44 + i * 2);
+  }
+  fs.writeFileSync(file_path, buffer);
+}
+
+function synth_notes(notes, sample_rate = 24000, wave = 'square', gain = 0.45) {
+  const total_sec = notes.reduce((acc, n) => Math.max(acc, n.start + n.dur), 0);
+  const out = new Float32Array(Math.ceil(total_sec * sample_rate));
+  for (const note of notes) {
+    const start_idx = Math.floor(note.start * sample_rate);
+    const len_idx = Math.floor(note.dur * sample_rate);
+    for (let i = 0; i < len_idx; i++) {
+      const t = i / sample_rate;
+      const frac = i / len_idx;
+      const freq = note.freqEnd !== undefined
+        ? note.freq + (note.freqEnd - note.freq) * frac
+        : note.freq;
+      const env = Math.min(1, i / (sample_rate * 0.008)) * Math.pow(1 - frac, note.decay ?? 1.4);
+      const phase = (t * freq) % 1;
+      let val = 0;
+      if (wave === 'square') val = phase < 0.5 ? 1 : -1;
+      else if (wave === 'triangle') val = 4 * Math.abs(phase - 0.5) - 1;
+      else if (wave === 'saw') val = 2 * phase - 1;
+      else if (wave === 'noise') val = Math.random() * 2 - 1;
+      else val = Math.sin(2 * Math.PI * t * freq);
+      const idx = start_idx + i;
+      if (idx < out.length) out[idx] += val * env * (note.gain ?? gain);
+    }
+  }
+  return out;
+}
+
+function synth_bgm_loop(sample_rate = 24000) {
+  const step_sec = 0.25;
+  const bass_seq = [130.81, 130.81, 196.0, 130.81, 196.0, 196.0, 146.83, 196.0, 220.0, 220.0, 164.81, 220.0, 174.61, 174.61, 196.0, 174.61];
+  const arp_seq = [
+    523.25, 659.25, 783.99, 659.25, 523.25, 659.25, 783.99, 1046.5,
+    392.0, 493.88, 587.33, 493.88, 392.0, 493.88, 587.33, 783.99,
+    440.0, 523.25, 659.25, 523.25, 440.0, 523.25, 659.25, 880.0,
+    349.23, 440.0, 523.25, 440.0, 392.0, 493.88, 587.33, 783.99,
+  ];
+  const notes_bass = [];
+  const notes_arp = [];
+  const total_steps = 64;
+  for (let s = 0; s < total_steps; s++) {
+    const start = s * step_sec;
+    notes_bass.push({start, dur: step_sec * 0.88, freq: bass_seq[Math.floor(s / 2) % bass_seq.length], gain: 0.2, decay: 0.9});
+    notes_arp.push({start, dur: step_sec * 0.65, freq: arp_seq[s % arp_seq.length], gain: 0.11, decay: 1.8});
+  }
+  const bass_buf = synth_notes(notes_bass, sample_rate, 'triangle', 0.2);
+  const arp_buf = synth_notes(notes_arp, sample_rate, 'square', 0.1);
+  const mix = new Float32Array(Math.max(bass_buf.length, arp_buf.length));
+  for (let i = 0; i < mix.length; i++) {
+    mix[i] = (bass_buf[i] ?? 0) + (arp_buf[i] ?? 0);
+  }
+  return mix;
+}
+
+function cmd_sfx(args) {
+  const project_dir = path.resolve(typeof args.project === 'string' ? args.project : '.');
+  const bins = resolve_media_bins(project_dir);
+  const out_dir = resolve_in_project(project_dir, typeof args['out-dir'] === 'string' ? args['out-dir'] : 'public/audio/sfx', 'sfx out-dir');
+  fs.mkdirSync(out_dir, {recursive: true});
+
+  const defs = [
+    {name: 'blip', samples: synth_notes([{start: 0, dur: 0.09, freq: 880, freqEnd: 1240, decay: 1.6}], 24000, 'square', 0.35)},
+    {name: 'coin', samples: synth_notes([{start: 0, dur: 0.075, freq: 987.77, decay: 0.8}, {start: 0.075, dur: 0.24, freq: 1318.51, decay: 1.5}], 24000, 'square', 0.38)},
+    {name: 'radar', samples: synth_notes([{start: 0, dur: 0.16, freq: 1174.66, freqEnd: 1567.98, decay: 2.0}], 24000, 'sine', 0.36)},
+    {name: 'hit_ok', samples: synth_notes([{start: 0, dur: 0.09, freq: 523.25}, {start: 0.09, dur: 0.09, freq: 659.25}, {start: 0.18, dur: 0.2, freq: 783.99, decay: 1.5}], 24000, 'square', 0.34)},
+    {name: 'warn', samples: synth_notes([{start: 0, dur: 0.12, freq: 220, freqEnd: 165}, {start: 0.13, dur: 0.16, freq: 165, freqEnd: 120, decay: 1.4}], 24000, 'saw', 0.32)},
+    {name: 'whoosh', samples: synth_notes([{start: 0, dur: 0.18, freq: 520, freqEnd: 180, decay: 1.8}], 24000, 'noise', 0.22)},
+    {name: 'fanfare', samples: synth_notes([{start: 0, dur: 0.14, freq: 523.25}, {start: 0.14, dur: 0.14, freq: 659.25}, {start: 0.28, dur: 0.14, freq: 783.99}, {start: 0.42, dur: 0.52, freq: 1046.5, decay: 1.2}], 24000, 'square', 0.38)},
+    {name: 'bgm_8bit', samples: synth_bgm_loop(24000)},
+  ];
+
+  const generated = [];
+  for (const def of defs) {
+    const wav_path = path.join(out_dir, `${def.name}.wav`);
+    const mp3_path = path.join(out_dir, `${def.name}.mp3`);
+    write_wav_mono(wav_path, def.samples, 24000);
+    const res = run_bin(bins.ffmpeg, [
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-i', wav_path,
+      '-c:a', 'libmp3lame', '-b:a', '128k',
+      mp3_path
+    ]);
+    fs.rmSync(wav_path, {force: true});
+    if (res.status !== 0) die(`ffmpeg failed encoding sfx ${def.name}: ${res.stderr}`);
+    generated.push({name: def.name, file: path.relative(project_dir, mp3_path).replace(/\\/g, '/')});
+  }
+  console.log(JSON.stringify({ok: true, count: generated.length, sfx: generated}, null, 2));
+}
+
 const [command, ...rest] = process.argv.slice(2);
 const args = parse_args(rest);
-if (!['tts', 'sync', 'sheet', 'frames'].includes(command)) {
-  die('usage: audio-sync.mjs <tts|sync|sheet|frames> [options]');
+if (!['tts', 'sync', 'sheet', 'frames', 'sfx'].includes(command)) {
+  die('usage: audio-sync.mjs <tts|sync|sheet|frames|sfx> [options]');
 }
 if (command === 'tts') await cmd_tts(args);
 if (command === 'sync') cmd_sync(args);
 if (command === 'sheet') cmd_sheet(args);
 if (command === 'frames') cmd_frames(args);
+if (command === 'sfx') cmd_sfx(args);

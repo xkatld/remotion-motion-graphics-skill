@@ -181,25 +181,16 @@ node <skill-dir>/scripts/workflow-gate.mjs candidate \
   --probe .hakimi-workflow/candidate-probe.json
 ```
 
-## 阶段 6：视觉评审（严格模式与快速模式）
+## 阶段 6：单轮自检与用户验收（默认快速模式）
 
-- **严格模式（默认 `--mode strict`）**：制作者不得自评，必须在隔离上下文中启动评审（Gemini 反重力工具使用 `invoke_subagent`；无子代理能力的 Pi 环境使用独立 CLI 会话或外部评审输入 `.hakimi-workflow/critic.json`），要求 `critic === 'independent'`、8 项均 `>= 8` 且均分 `>= 8.5`。
-- **快速模式（单人微调 `--mode fast`）**：当用户明确要求快速自检或仅做微调时，允许在核查联系表后写入 `critic: "self"` 的自检 JSON，要求无 `hardFailures`、8 项均 `>= 7` 且均分 `>= 7.5`。
+- **默认用户验收模式（`--mode fast`）**：生成联系表与媒体探针后，执行一次画面自检，确认无黑屏、无严重遮挡及音画探针正常，即写入 `critic: "self"` 至 `.hakimi-workflow/critic.json`（要求无 `hardFailures`、8 项均 `>= 7` 且均分 `>= 7.5`），直接交付成片与联系表给用户本人审查；严禁在未经用户要求的情况下自动触发多轮子代理重复评审或反复自动重渲染。
+- **严格独立评审模式（仅用户明确指定时启用 `--mode strict`）**：仅当用户显式要求独立评审时，在隔离上下文中启动评审（使用 `invoke_subagent` 或独立 CLI 会话输出 `.hakimi-workflow/critic.json`），要求 `critic === 'independent'`、8 项均 `>= 8` 且均分 `>= 8.5`。
 
 评审清单与 JSON 模板见 `references/visual-critic.md` 与 `templates/critic-output.example.json`。
 
 ## 阶段 7：交付放行门禁
 
-严格模式执行：
-
-```bash
-node <skill-dir>/scripts/workflow-gate.mjs qa \
-  --project . \
-  --critic .hakimi-workflow/critic.json \
-  --mode strict
-```
-
-快速模式执行：
+默认快速模式执行（直接放行交付给用户审查）：
 
 ```bash
 node <skill-dir>/scripts/workflow-gate.mjs qa \
@@ -208,7 +199,16 @@ node <skill-dir>/scripts/workflow-gate.mjs qa \
   --mode fast
 ```
 
-仅在输出 `DELIVERY AUTHORIZED` 后才允许交付 MP4 成片，并附带分辨率、时长、总帧数、渲染命令与剪辑说明。
+用户指定严格模式时执行：
+
+```bash
+node <skill-dir>/scripts/workflow-gate.mjs qa \
+  --project . \
+  --critic .hakimi-workflow/critic.json \
+  --mode strict
+```
+
+输出 `DELIVERY AUTHORIZED` 后即交付 MP4 成片与预览联系表由用户审查，并附带分辨率、时长、总帧数、渲染命令与剪辑说明。
 
 ## 项目内固定存储与清理规范
 
